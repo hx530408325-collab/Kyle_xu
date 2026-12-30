@@ -1,0 +1,26 @@
+{
+  "name": "外贸 SOHO 刷题宝典",
+  "short_name": "SOHO刷题",
+  "description": "驾考宝典式外贸 SOHO 14 章 326 题离线刷题宝典，支持错题自动消错、模拟考试与考前密卷",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1976f2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

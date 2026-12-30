@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>外贸 SOHO 刷题宝典</title>
+
+  <!-- iPhone / iOS Safari 添加到主屏幕（独立全屏 App 体验） -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SOHO刷题">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1976f2">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部栏 -->
+    <header id="topBar" class="top-bar">
+      <div class="top-left" id="topLeft"></div>
+      <div class="top-title" id="topTitle">外贸 SOHO 刷题宝典</div>
+      <div class="top-right" id="topRight"></div>
+    </header>
+
+    <!-- 主内容视口 -->
+    <main id="mainView" class="main-view" role="main"></main>
+
+    <!-- 答题/考试底部固定工具栏（非答题态隐藏） -->
+    <nav id="quizBottomBar" class="quiz-bottom-bar hidden" aria-label="答题工具栏"></nav>
+  </div>
+
+  <!-- 答题卡抽屉弹窗 -->
+  <div id="sheetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-header">
+        <div>
+          <h3 id="sheetTitle" class="sheet-title">答题卡</h3>
+          <div id="sheetStats" class="sheet-stats"></div>
+        </div>
+        <button type="button" class="icon-close-btn" id="sheetCloseBtn" aria-label="关闭答题卡">✕</button>
+      </div>
+      <div id="sheetGrid" class="sheet-grid"></div>
+    </div>
+  </div>
+
+  <!-- 术语解释弹窗 -->
+  <div id="termModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="termModalTitle">
+    <div class="center-modal">
+      <div class="modal-head">
+        <div>
+          <span id="termModalCat" class="badge badge-blue">术语</span>
+          <h3 id="termModalTitle" class="modal-title">术语名称</h3>
+          <div id="termModalEn" class="term-en-sub"></div>
+        </div>
+        <button type="button" class="icon-close-btn" id="termCloseBtn" aria-label="关闭术语解释">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="term-block">
+          <div class="term-label">大白话解释</div>
+          <p id="termModalPlain" class="term-text"></p>
+        </div>
+        <div class="term-block term-pitfall">
+          <div class="term-label">SOHO 实操避坑要点</div>
+          <p id="termModalPitfall" class="term-text"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary btn-block" id="termOkBtn">明白了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 字体大小调节弹窗 -->
+  <div id="fontModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fontModalTitle">
+    <div class="bottom-sheet sheet-compact">
+      <div class="sheet-header">
+        <h3 id="fontModalTitle" class="sheet-title">全局字体大小调节</h3>
+        <button type="button" class="icon-close-btn" id="fontCloseBtn" aria-label="关闭">✕</button>
+      </div>
+      <p class="muted-hint">调整后立即全局生效，并自动保存在本地。</p>
+      <div class="font-options" id="fontOptions">
+        <button type="button" class="font-opt-btn" data-set-font="sm">
+          <span class="font-sample-sm">Aa</span>
+          <span>小号（紧凑）</span>
+        </button>
+        <button type="button" class="font-opt-btn" data-set-font="md">
+          <span class="font-sample-md">Aa</span>
+          <span>中号（标准）</span>
+        </button>
+        <button type="button" class="font-opt-btn" data-set-font="lg">
+          <span class="font-sample-lg">Aa</span>
+          <span>大号（护眼）</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认 / 二次确认弹窗 -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="center-modal">
+      <div class="modal-head">
+        <h3 id="confirmTitle" class="modal-title">请确认操作</h3>
+        <button type="button" class="icon-close-btn" id="confirmCloseBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-msg"></p>
+        <div id="confirmStep2Box" class="confirm-step2 hidden">
+          <label class="confirm-check-label">
+            <input type="checkbox" id="confirmStep2Check">
+            <span id="confirmStep2Text">我已知晓风险，确认执行此操作</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot modal-foot-row">
+        <button type="button" class="btn btn-outline" id="confirmCancelBtn">取消</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏导入文件输入框 -->
+  <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" aria-hidden="true">
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- 纯本地离线脚本加载 -->
+  <script src="glossary-tips.js"></script>
+  <script src="questions-p1.js"></script>
+  <script src="questions-p2.js"></script>
+  <script src="questions-p3.js"></script>
+  <script src="app.js"></script>
+
+  <!-- PWA Service Worker 离线缓存注册（HTTPS / localhost 下自动缓存全部 326 题） -->
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+        navigator.serviceWorker.addEventListener('message', function (ev) {
+          if (ev.data && ev.data.type === 'SOHO_OFFLINE_READY') {
+            var t = document.getElementById('toast');
+            if (t) {
+              t.textContent = '已完成离线缓存（326 题），以后没网也能刷！';
+              t.classList.remove('hidden');
+              setTimeout(function () { t.classList.add('hidden'); }, 3200);
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
