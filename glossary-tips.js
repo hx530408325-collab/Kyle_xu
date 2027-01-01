@@ -21,8 +21,8 @@
 
   // 64 个实用外贸 SOHO 术语（四要素：中文名、英文全称、大白话、实操要点/坑）
   const GLOSSARY = {
-    soho: { cn: '外贸 SOHO', en: 'Small Office, Home Office', cat: '主体经营', plain: '自主采购、自主销售给海外买家、自负盈亏赚差价和出口退税的小微外贸创业者。', pitfall: '风险全在自己身上！新手务必小货闭环起步、先拿买家意向和定金再采购、绝不盲目囤货。' },
-    import_export_right: { cn: '进出口权', en: 'Import & Export Qualification', cat: '主体经营', plain: '公司完成海关备案、外汇登记和电子口岸入网后，合法自主报关和收付外汇的资格。', pitfall: '没有进出口权就签正规代理出口，绝不可触碰违法买单出口。' },
+    soho: { cn: '外贸 SOHO', en: 'Small Office, Home Office', cat: '主体经营', plain: '依托灵活办公开展国际贸易的小微从业者，合法模式涵盖自营买断购销（赚差价及退税）、外贸代理服务费及合规居间佣金等；本宝典以自营采销实战为主线。', pitfall: '不同模式权责与税务边界各异！自营模式风险全在自己身上，务必小单闭环起步、先收定金再采购、绝不盲目囤货。' },
+    import_export_right: { cn: '进出口经营资质', en: 'Import & Export Qualification', cat: '主体经营', plain: '自 2022 年 12 月 30 日修改《对外贸易法》取消商务部门“对外贸易经营者备案登记”后，企业自动取得外贸经营权；实际自营进出口仍须办海关报关单位备案、电子口岸卡、银行直接办理贸易外汇名录登记（汇发〔2024〕11 号）及退税备案（请核对现行规定）。', pitfall: '未办齐自营报关收汇手续时，可委托正规外贸/外综服公司代理出口，绝不可触碰违法买单出口。' },
     self_export: { cn: '自营出口', en: 'Self-operated Export', cat: '主体经营', plain: '用自己注册的有限公司（一般纳税人+进出口权）独立签约、报关、收汇与申请退税。', pitfall: '自主可控且长期省代理费，但必须配齐合规财务做账与四流一致单证管理。' },
     export_agency: { cn: '代理出口', en: 'Export Agency Service', cat: '主体经营', plain: '起步期委托有资质的正规外贸公司代办出口报关、收汇、付工厂款和退税操作。', pitfall: '签书面协议明确代理费与结算时间，核查代理商工商信誉防挪用货款。' },
     fx_receipt: { cn: '收汇', en: 'Foreign Exchange Receipt', cat: '资金收付', plain: '海外买家通过银行跨境汇款将外币货款打入公司对公外币账户的过程。', pitfall: '严禁个人银行卡或地下钱庄私收贸易货款，易引发冻卡与无法退税。' },
@@ -33,7 +33,7 @@
     tax_price: { cn: '含税价 / 不含税价', en: 'Tax-inclusive / Tax-exclusive Price', cat: '成本利润', plain: '含税价含工厂开具的增值税专票（可退税）；不含税价不开票且难以合规退税。', pitfall: '正规出口享退税时，含税价扣完退税往往比不含税裸价更便宜且合法。' },
     gross_profit: { cn: '毛利', en: 'Gross Profit', cat: '成本利润', plain: '外销实收（RMB）加出口退税，减去含税采购及直接物流报关费用后的订单盈利。', pitfall: '算毛利必须扣全拖车、港杂、报关及汇兑差，不能只用售价减出厂价。' },
     net_profit: { cn: '净利', en: 'Net Profit', cat: '成本利润', plain: '毛利再扣除样品、验货差旅、银行扣费、售后维修与税费后真正落袋的纯赚。', pitfall: '复盘切忌把毛利当净利花掉，留足流动本金滚存复购单。' },
-    gross_margin: { cn: '毛利率', en: 'Gross Profit Margin', cat: '成本利润', plain: '毛利占外销销售收入的百分比（毛利 ÷ 销售收入 × 100%）。', pitfall: '新手 SOHO 建议守住 15%–25% 安全毛利率，低于 10% 抗风险能力极弱。' },
+    gross_margin: { cn: '毛利率', en: 'Gross Profit Margin', cat: '成本利润', plain: '毛利占外销销售收入的百分比（毛利 ÷ 销售收入 × 100%）。', pitfall: '不同品类与周转率差异大，不能一刀切按 10% 划死红线：大宗标品/高周转复购可低毛利跑量，小额定制试单则需结合费用结构留足安全缓冲。' },
     receivable: { cn: '应收款', en: 'Accounts Receivable (A/R)', cat: '资金收付', plain: '已签合同或已发货但海外买家尚未付清的货款（如 70% 尾款）。', pitfall: '真钱进银行流水前只是账面数字，控住提单货权才能安全收回。' },
     payable: { cn: '应付款', en: 'Accounts Payable (A/P)', cat: '资金收付', plain: '已签国内采购合同但尚未结清给工厂的尾款。', pitfall: '按约定账期准时公对公付清应付款，是拿专票和赢得工厂长期账期的基石。' },
     payment_term: { cn: '工厂账期', en: 'Supplier Credit Period', cat: '资金收付', plain: '工厂允许你在验货或出货后延迟若干天结清尾款的宽限期（如出货后 15 天）。', pitfall: '向工厂谈账期、对新买家绝不给赊销，一进一出化解 SOHO 现金流缺口。' },
@@ -44,7 +44,7 @@
     pi: { cn: 'PI 形式发票', en: 'Proforma Invoice', cat: '合同签约', plain: '卖方发给买家的正式订单确认与打款依据，含单价、交期与收款银行信息。', pitfall: '逐位核对收款账号与 SWIFT 码，防范黑客盗邮箱篡改收款信息。' },
     oa_credit: { cn: 'O/A 赊销', en: 'Open Account', cat: '资金收付', plain: '先放货提走、约定 30–90 天后等买家付款的纯信用放账方式。', pitfall: '新手 SOHO 绝不碰无中信保覆盖的 O/A 赊销，一单坏账即可清盘。' },
     tt: { cn: 'T/T 电汇', en: 'Telegraphic Transfer', cat: '资金收付', plain: '银行跨境电报汇款，首单黄金结构为“30% 定金 + 70% 见提单副本付尾款”。', pitfall: '定金和尾款均以公司网银真实入账流水为准，绝不轻信水单截图。' },
-    lc: { cn: 'L/C 信用证', en: 'Letter of Credit', cat: '资金收付', plain: '买方银行开立的有条件付款承诺：卖方交单字字相符，银行即付款。', pitfall: '务必审清有无软条款；装船日绝不晚于最迟装运日，交单绝不留不符点。' },
+    lc: { cn: 'L/C 信用证', en: 'Letter of Credit', cat: '资金收付', plain: '买方银行开立的有条件付款承诺：卖方在有效期内提交符合 UCP 600 相符标准的单据（数据不得矛盾），银行即履行付款责任。', pitfall: '审证先剔除软条款；最迟装运日、金额与单单逻辑必须严丝合缝，避免实质不符点遭拒付。' },
     dp: { cn: 'D/P 付款交单', en: 'Documents against Payment', cat: '资金收付', plain: '货发后单据交银行，买家付款后银行交单提货，但银行本身不担保付款。', pitfall: '风险高于 T/T 30/70！货到港行情跌买家可能拒付弃货，高额退运费砸手里。' },
     da: { cn: 'D/A 承兑交单', en: 'Documents against Acceptance', cat: '资金收付', plain: '买家在远期汇票签字承兑即可拿提单提货，实质接近纯信用赊销。', pitfall: '新客户红线禁用！买家提完货到期赖账，跨国追债成本极高。' },
     deposit: { cn: '定金', en: 'Deposit / Down Payment', cat: '资金收付', plain: '签单后买家先付的预付款（常规 30%），用于锁定诚意与启动采购。', pitfall: '定金不到公司真实银行流水，绝不向工厂打定金或启动生产！' },
@@ -56,7 +56,7 @@
     validity: { cn: '报价有效期', en: 'Quotation Validity', cat: '成本利润', plain: '报价有效的天数（常规 7–15 天），超期按最新汇率与原料重核。', pitfall: '报价单不写有效期且不设汇率浮动说明，汇率一跌立刻亏本。' },
     incoterms: { cn: 'Incoterms 2020', en: 'International Commercial Terms 2020', cat: '贸易术语', plain: '国际商会发布的贸易术语规则，划清运费、保费、报关与风险转移边界。', pitfall: '术语后必须写明具体港口或地点（如 FOB SHENZHEN）。' },
     exw: { cn: 'EXW 工厂交货', en: 'Ex Works', cat: '贸易术语', plain: '工厂门口交货，卖方不管拖车、报关和海运，全由买家负责。', pitfall: '买家自行报关常导致我方无法拿出口退税，SOHO 首单通常不如 FOB 划算。' },
-    fob: { cn: 'FOB 装运港船上交货', en: 'Free On Board', cat: '贸易术语', plain: '卖方负责国内拖车、出口报关并将货装上起运港大船，国际海运与风险归买家。', pitfall: 'SOHO 最常用条款！既拿正规出口退税，又避开海运暴涨风险。' },
+    fob: { cn: 'FOB 装运港船上交货', en: 'Free On Board', cat: '贸易术语', plain: '卖方负责国内拖车、出口报关并将货装上起运港大船，国际海运与装船后风险归买家。', pitfall: '依据 ICC Incoterms 2020，FOB 原适用于传统海运散杂货；集装箱、空运、铁路官方更推荐 FCA，实务应按运输方式选用。' },
     cfr: { cn: 'CFR 成本加运费', en: 'Cost and Freight', cat: '贸易术语', plain: 'FOB 基础上卖方再包到目的港海运费，不含海运保险。', pitfall: '装船后须立即通知买家投保，并防范海运费突涨侵蚀毛利。' },
     cif: { cn: 'CIF 成本保险费加运费', en: 'Cost, Insurance and Freight', cat: '贸易术语', plain: '卖方包国内出口费用、到目的港海运费及货运保险（常按 CIF 110% 投保）。', pitfall: '风险仍在装船时转移，且不含目的港清关关税；报 CIF 须先向货代锁海运费。' },
     ddp: { cn: 'DDP 完税后交货', en: 'Delivered Duty Paid', cat: '贸易术语', plain: '卖方包海运、目的国进口清关、交关税与增值税一直送到买家仓库。', pitfall: '卖方责任极重，不熟目的国税制清关的新手切忌轻易答应 DDP。' },
@@ -81,7 +81,7 @@
     co_forme: { cn: '原产地证 CO / FORM E / RCEP', en: 'Certificate of Origin', cat: '报关单证', plain: '证明中国原产的官方文件；出口东盟办 FORM E/RCEP 可合法减免关税。', pitfall: '必须由中国海关或贸促会（CCPIT）签发，绝不可自行打印伪造！' },
     buy_license: { cn: '买单出口（违规）', en: 'Borrowed Export License', cat: '财税合规', plain: '借用无关公司抬头报关出口的灰色违规做法。', pitfall: '监管严打红线！无退税、无法合规收汇做账，面临税务稽查补税重罚。' },
     under_invoice: { cn: '低报货值（违规）', en: 'Under-invoicing', cat: '财税合规', plain: '故意写低发票或报关金额帮买家逃进口关税的违法行为。', pitfall: '严禁触碰！国内收汇与报关金额对不上，目的港海关查出扣货重罚涉走私。' },
-    bl: { cn: '提单 B/L', en: 'Bill of Lading', cat: '报关单证', plain: '船公司签发的海运收据与**核心物权凭证**，谁控有效提单谁控货权。', pitfall: '尾款实账未到齐前，只发提单副本 Copy，严禁寄正本或办电放！' },
+    bl: { cn: '提单 B/L', en: 'Bill of Lading', cat: '报关单证', plain: '船公司签发的海运收据、运输契约与物权凭证；通常仅正本可转让/指示提单在规范流程下具强控货效力。', pitfall: '控单不等于绝对控货！海运单（SWB）、电放、部分法域记名提单规则及不良指定货代无单放货均构成例外；未收齐尾款前严禁放正本或电放。' },
     telex_release: { cn: '电放', en: 'Telex Release', cat: '报关单证', plain: '收齐货款后交回正本出保函，由船公司通知目的港直接放货给收货人。', pitfall: '近洋航线极省时，但电放不可撤回，务必等尾款入账流水再办！' },
     ci_pl: { cn: '商业发票 CI / 装箱单 PL', en: 'Commercial Invoice / Packing List', cat: '报关单证', plain: '卖方签发的清关单据：CI 列金额单价，PL 列箱数毛净重体积（不写价格）。', pitfall: '金额、规格、箱数、唛头、毛重>净重必须与合同提单 100% 零不符点。' },
     discrepancy: { cn: '不符点', en: 'Discrepancy', cat: '报关单证', plain: '单据间或单据与合同/信用证条款不一致的任何差错。', pitfall: 'L/C 下每个不符点不仅扣银行费还可能拒付；T/T 下也会卡住目的港清关。' }
@@ -103,8 +103,8 @@
     {
       ch: 2,
       items: [
-        '【合规二选一】要么自己注册有限公司办进出口权自营出口，要么委托正规外贸公司代理出口。',
-        '【个人卡红线】任何外贸货款绝不进个人银行卡、绝不走地下钱庄，防反洗钱冻卡与涉税风险。',
+        '【合规多路径】合法出口按主体与模式可选一般纳税人自营退税、小规模自营免税、正规外贸/外综服代理、市场采购(1039)或跨境电商(9610/9710/9810)等，绝非单一路径。',
+        '【政策新变化】对外贸易经营者备案登记已于 2022-12-30 取消；贸易外汇名录登记自 2024-06-01 起改由境内银行直接办理（汇发〔2024〕11 号），但海关备案与退税备案仍须按业务办理。',
         '【买单必判错】题目里凡是“找渠道买单出口省事省税”，一律果断判错！监管严查谁出口谁报关。',
         '【四流一致】正规退税靠“发票流、报关单、资金流、物流”四流完全一致，缺一不可。',
         '【主体一致】签约卖方、出口报关单位、对公收汇户、工厂开票抬头必须逻辑完全匹配。',
@@ -136,12 +136,12 @@
     {
       ch: 5,
       items: [
-        '【FOB 全成本】报 FOB 绝不能用出厂价直接除汇率！必须加国内拖车 + 起运港港杂 + 报关杂费 − 退税。',
+        '【FOB vs FCA】依据 ICC Incoterms 2020，传统海运散杂货常用 FOB，集装箱海运、空运及多式联运官方更推荐 FCA；两者均由卖方办出口清关。',
         '【CIF 再加两项】CIF 是在 FOB 基础上再加国际海运费与海运保险费（常按 CIF×110% 投保）。',
         '【EXW 退税坑】EXW 由买家自理出口报关，我方通常无法自营拿出口退税，净毛利反常不如 FOB。',
         '【新手慎碰 DDP】DDP 需卖方包目的国清关、关税和增值税，不熟当地税制新手坚决不轻易接。',
         '【有效期护身】报价单必须写清 7–15 天有效期及汇率浮动重核条款，防汇率急跌吃光毛利。',
-        '【毛利率公式】`毛利率 = 毛利 ÷ 销售收入 × 100%`；首单尽量守住 15%–25%，低于 10% 高度预警！'
+        '【毛利率综合看】`毛利率 = 毛利 ÷ 销售收入 × 100%`；不可按 10% 一刀切，须结合费用结构、周转速度、订单规模与行业特点综合评估净利安全垫。'
       ]
     },
     {
@@ -213,7 +213,7 @@
     {
       ch: 12,
       items: [
-        '【提单即货权】正式海运提单 B/L 由船公司签发，是海运物权凭证——控住提单就控住尾款！',
+        '【提单控货有边界】正本指示提单（TO ORDER）控货力强，但控单≠绝对控货：海运单 SWB、电放、部分法域记名提单及黑货代无单放货均是例外！',
         '【草稿逐字核】提单草稿重点核收货人拼写、通知人电话邮箱、箱数毛重体积与唛头，避高额改单费。',
         '【先发副本催款】装船后只发提单副本（B/L Copy）证明装船事实催收 70% 尾款，绝不提前放正本！',
         '【近洋用电放】深圳至东南亚仅 4–6 天航程，收齐尾款后办电放比寄正本快，防滞港滞箱费。',
@@ -226,7 +226,7 @@
       items: [
         '【CI 钱 PL 货】商业发票 CI 写单价总金额；装箱单 PL 只写箱数、每箱件数、净重毛重体积（不写价格）。',
         '【审单五必查】品名电压、总金额、总箱数（总数÷每箱数）、唛头目的港码、毛重>净重，消灭零不符点。',
-        '【L/C 严格相符】信用证交单讲究“单证一致、单单一致”，错一个字母都可能被扣不符点费甚至拒付！',
+        '【UCP 600 相符标准】按 UCP 600 第 14 条 d 款，信用证审单不机械要求逐字完全一致，但单证及单单数据绝不得相互矛盾（金额/日期/品名/箱重务必零矛盾）。',
         '【及时结汇不赌】外贸赚贸易利润非炒汇，收齐尾款后按资金节奏及时结汇锁定人民币利润。',
         '【守信付厂尾款】收齐尾款后在约定账期内准时公对公付清工厂尾款，立刻催开适用税率的增值税专票（具体税率以官方最新为准）。',
         '【放单动作快】确认尾款实账到齐后 1 小时内安排电放并寄官方原产地证，帮买家快清关赢口碑。'
@@ -235,7 +235,7 @@
     {
       ch: 14,
       items: [
-        '【退税单证保存】采购合同、增值税专票、报关单、提单、收汇水单按单号建档留存备查（常见保存 5 年）。',
+        '【退税单证保存】依国家税务总局公告 2022 年第 9 号，申报退税后 15 日内归档合同、运输及报关备案单证，保存期 5 年（支持电子/纸质）。',
         '【留意退税时限】按国家最新税法要求在规定申报期内完成退税申报（具体以官方最新规定为准）。',
         '【毛利非净利】净利须扣完样品、验货、银行扣费、汇损、售后赔付及税费，别把周转本金当纯利花。',
         '【售后赢复购】小额易损件松动 24 小时内协调补寄，花几百元售后成本就能撬动几万元复购大单！',
@@ -287,7 +287,7 @@
     freight_prepaid: { cn: 'FREIGHT PREPAID 运费预付', en: 'Freight Prepaid', short: '运费预付', cat: '报关单证', plain: '印在海运提单上的运费标注，意思是国际海运费已由卖家在起运港付清（对应 CIF / CFR）。', pitfall: 'FOB 订单审提单草稿时千万别错写成 PREPAID，否则船公司会找你收海运费！' },
     freight_collect: { cn: 'FREIGHT COLLECT 运费到付', en: 'Freight Collect', short: '运费到付', cat: '报关单证', plain: '印在海运提单上的运费标注，意思是国际海运费由买家在目的港提货时支付（对应 FOB）。', pitfall: 'CIF 订单千万别错写成 COLLECT，否则买家会拒付或银行判信用证不符点。' },
     soft_clause: { cn: 'Soft Clause 信用证软条款', en: 'Soft Clause in Letter of Credit', short: '信用证陷阱条款', cat: '资金收付', plain: '藏在信用证里的“霸王陷阱”，比如要求必须由买家本人签字验收银行才付钱，让买家随时能卡死不给钱。', pitfall: '审信用证草稿时发现软条款必须坚决要求改证删除，绝不闭眼发货！' },
-    ucp600: { cn: 'UCP 600 信用证国际规则', en: 'Uniform Customs and Practice for Documentary Credits (UCP 600)', short: '信用证国际规则', cat: '资金收付', plain: '国际商会制定的全球统一信用证“游戏规则”，核心规定银行只认纸面单据字字相符，不管实际货物。', pitfall: '做信用证必须双人逐字核单，错一个字母都可能被扣不符点费甚至拒付。' },
+    ucp600: { cn: 'UCP 600 信用证国际规则', en: 'Uniform Customs and Practice for Documentary Credits (UCP 600)', short: '信用证国际规则', cat: '资金收付', plain: '国际商会制定的全球统一信用证规则；第 14 条 d 款规定单据数据在与信用证及 ISBP 结合阅读时无须逐字完全一致，但绝不得相互矛盾。', pitfall: '不机械纠结无关缩写，但金额、最迟装运日、箱数重量或品名等实质矛盾仍会触发不符点甚至拒付！' },
     msds: { cn: 'MSDS 化学品安全说明书', en: 'Material Safety Data Sheet', short: '化学品安全说明书', cat: '报关单证', plain: '说明带电池、液体、粉末或化工成分货物的理化特性和运输安全要求的官方技术文档。', pitfall: '出口带锂电池、磁性或液体货物务必提前备好 MSDS 和运输鉴定，严禁瞒报夹带！' },
     ippc: { cn: 'IPPC 木包装熏蒸标识', en: 'International Plant Protection Convention Mark', short: '木包装熏蒸印章', cat: '生产验货', plain: '盖在经过正规高温杀虫熏蒸的实木托盘/木箱上的国际植物检疫合格麦穗印章。', pitfall: '出口别用没盖 IPPC 印章的普通实木托盘！直接换免熏蒸胶合板或塑料托盘最省心。' },
     ispm15: { cn: 'ISPM 15 国际木包装标准', en: 'International Standards for Phytosanitary Measures No. 15', short: '国际木包装检疫标准', cat: '生产验货', plain: '全球各国海关共同执行的实木包装检疫规定，防止实木里的树皮害虫跨国传播。', pitfall: '违反 ISPM 15 会在目的港被高额罚款、扣柜退运甚至整柜销毁。' },
@@ -302,7 +302,46 @@
     two_fa: { cn: '2FA 邮箱二次验证', en: 'Two-Factor Authentication', short: '邮箱二次验证', cat: '客户开发', plain: '登录工作邮箱除了输密码，还必须输入手机动态验证码才能登录的双重门锁。', pitfall: '外贸人必开 2FA！防止黑客盗你邮箱偷看订单，临收款前冒充你改收款银行账号骗走客户钱。' },
     bec: { cn: 'BEC 商业邮件诈骗', en: 'Business Email Compromise', short: '邮件篡改账号诈骗', cat: '客户开发', plain: '黑客盗号或注册极像的假域名邮箱，趁买家快打定金/尾款时假冒卖家发“账户变更通知”把钱骗进骗子账户。', pitfall: '在 PI 醒目写明“变更收款账户须经电话/视频双重确认”，并定期查邮箱自动转发规则。' },
     crm: { cn: 'CRM 客户管理档案', en: 'Customer Relationship Management', short: '客户管理表', cat: '客户开发', plain: '记录每个海外买家公司、需求、报价、寄样和跟进进度的表格或软件，用来分级管理高意向客户。', pitfall: 'SOHO 精力有限，用表格把询盘分 A/B/C 级重点跟进，别在无效群发盘上空耗时间。' },
-    gdpr: { cn: 'GDPR 欧盟隐私法规', en: 'General Data Protection Regulation', short: '欧盟隐私保护法规', cat: '客户开发', plain: '欧盟极其严格的个人数据与隐私保护法律，严禁非法买卖个人隐私数据或骚扰式群发。', pitfall: '找海外买家只能走公开企业官网、展会、B2B 和合规社媒，绝不买非法隐私库！' }
+    gdpr: { cn: 'GDPR 欧盟隐私法规', en: 'General Data Protection Regulation', short: '欧盟隐私保护法规', cat: '客户开发', plain: '欧盟极其严格的个人数据与隐私保护法律，严禁非法买卖个人隐私数据或骚扰式群发。', pitfall: '找海外买家只能走公开企业官网、展会、B2B 和合规社媒，绝不买非法隐私库！' },
+    /* === 600题扩充新增 38 个专业术语（覆盖10大实战模块，总计 149 词） === */
+    fca: { cn: 'FCA 货交承运人', en: 'Free Carrier', short: '货交承运人', cat: '贸易术语', plain: '卖家办完出口报关，把货交给买家指定的货代/承运人（空运机场、铁路场站或集装箱货站）就算交货，后面运费和风险全归买家。', pitfall: '集装箱海运、空运、中欧班列比 FOB 更标准！在工厂交货时由卖家装车，在货代仓交货时卖家不负责卸车。' },
+    dap: { cn: 'DAP 目的地交货', en: 'Delivered at Place', short: '送到目的地·不含进口税', cat: '贸易术语', plain: '卖家包国际运输并把货一路运到买家指定仓库门口（车上交货、买家卸货），但目的国进口清关和关税仍由买家办和出钱。', pitfall: '风险一直到买家指定地点才转移！不含进口税所以比 DDP 少踩税坑，但货在路上坏了归卖家赔。' },
+    dpu: { cn: 'DPU 卸货地交货', en: 'Delivered at Place Unloaded', short: '送到并卸货·不含进口税', cat: '贸易术语', plain: 'Incoterms 2020 中唯一要求卖家不仅运到目的地、还要负责把货从车/船上卸下来交给买家的条款（不含目的国进口清关与关税）。', pitfall: '大型重机在国外租吊机叉车卸货极贵且易磕碰，报 DPU 务必提前锁死当地卸货费与卸货险！' },
+    fas: { cn: 'FAS 装运港船边交货', en: 'Free Alongside Ship', short: '船边交货', cat: '贸易术语', plain: '卖家办妥出口报关，把货放到码头大船旁边（驳船或船边泊位）就算交货，吊上大船和海运风险全归买家。', pitfall: '多用于木材、矿石、大型散杂货，不适合普通集装箱货（集装箱请用 FCA 或 FOB）。' },
+    cpt: { cn: 'CPT 运费付至', en: 'Carriage Paid To', short: '包运费到目的地·风险先转', cat: '贸易术语', plain: '适合空运/铁路/多式联运的“CFR 升级版”：卖家付到目的地的运费，但货物风险在起运地交给第一承运人时就转给买家了。', pitfall: '别以为卖家付了运费就包一路风险！交给第一承运人后出事由买家自担，装运后要及时通知买家买保险。' },
+    cip: { cn: 'CIP 运费和保险费付至', en: 'Carriage and Insurance Paid To', short: '包运费+高额险到目的地', cat: '贸易术语', plain: '在 CPT 基础上卖家再帮买家买货运保险；按 Incoterms 2020，CIP 默认要买最高级别的“一切险（A 险）”，保费比 CIF 略高。', pitfall: '同样是装运地交给第一承运人就转移风险，且不包含目的国进口清关和关税！' },
+    ddu: { cn: 'DDU 未完税交货（旧术语）', en: 'Delivered Duty Unpaid (Legacy)', short: '旧术语·已由DAP替代', cat: '贸易术语', plain: '老版本里的“包送到但不包进口关税”条款，现行 Incoterms 2020 已正式由 DAP 替代。', pitfall: '老客户偶尔还会口头说 DDU，写进正式合同时规范写成 `DAP [目的地] (Incoterms 2020)` 更严谨。' },
+    rohs: { cn: 'RoHS 欧盟限害环保指令', en: 'Restriction of Hazardous Substances', short: '欧盟环保无毒检测', cat: '主体经营', plain: '欧盟规定电子电器产品不能超标含有铅、汞、镉等 10 种有害重金属和阻燃剂的强制环保标准。', pitfall: '出口欧盟带电产品几乎必查 RoHS，接单前确认工厂原料和焊锡已过检，防被欧盟召回！' },
+    reach: { cn: 'REACH 欧盟化学品法规', en: 'Registration, Evaluation, Authorisation and Restriction of Chemicals', short: '欧盟化学品合规', cat: '主体经营', plain: '欧盟管所有含塑料、涂层、纺织、油漆等化学物质商品的安全准入法规，严格限制高关注有毒物质（SVHC）。', pitfall: '塑料件、橡胶密封圈、漆面出口欧盟常被买家要求提供 REACH 检测报告，报价前要算检测费！' },
+    ul_cert: { cn: 'UL 美国电气安全认证', en: 'Underwriters Laboratories', short: '美国电气安全认证', cat: '主体经营', plain: '美国最权威的电器防火防触电安全认证标志，大型商超和工程商进货常硬性要求（同类还有 ETL）。', pitfall: '整机新做 UL 认证费用动辄数万元且需审厂，新手可先核查工厂是否已有现成 UL/ETL 认证型号。' },
+    fcc: { cn: 'FCC 美国电磁兼容认证', en: 'Federal Communications Commission', short: '美国电磁干扰认证', cat: '主体经营', plain: '美国规定所有带电路板、开关电源、蓝牙/Wi-Fi 的电子设备不能干扰无线电信号，须过 FCC 合规测试。', pitfall: '带无线功能（蓝牙/Wi-Fi）需做 FCC ID 周期更长费用更高，报价前务必问清有没有无线模块！' },
+    ukca: { cn: 'UKCA 英国产品合格标志', en: 'UK Conformity Assessed', short: '英国产品安全标志', cat: '主体经营', plain: '英国脱欧后推出的本土产品安全合格标志（英国政府随后亦对多类工业消费品延续承认 CE，具体以英国官方最新公布为准）。', pitfall: '出口英国务必同时核对英标 BS 1363 插头、230V 电压与最新 CE/UKCA 准入要求。' },
+    pse: { cn: 'PSE 日本电器安全认证', en: 'Product Safety Electrical Appliance & Material', short: '日本电器强制认证', cat: '主体经营', plain: '日本《电气用品安全法》强制认证：圆形 PSE 管普通家电，菱形 PSE 管高风险电源/适配器，且须由日本进口商备案。', pitfall: '日本电压是 100V（东 50Hz / 西 60Hz）双扁插头，绝不能把国内 220V 机器直接发去日本！' },
+    kc_cert: { cn: 'KC 韩国强制安全认证', en: 'Korea Certification', short: '韩国安全认证', cat: '主体经营', plain: '韩国针对电子电器、儿童用品及生活消费品的国家统一强制安全与电磁兼容认证标志。', pitfall: 'KC 证书通常以韩国进口商名义持证，签约前须写清检测费由谁出、证书归谁用。' },
+    saber: { cn: 'SABER 沙特合规清关系统', en: 'SABER Electronic Platform (SASO)', short: '沙特进口清关认证', cat: '主体经营', plain: '出口沙特阿拉伯必须先在沙特官方 SABER 系统办理产品符合性证书（PCoC）和批次装运证书（SCoC），没证根本清不了关。', pitfall: '装船前务必督促买家配合完成 SABER 注册发证，绝不能货到沙特港口了才发现没办证被退运！' },
+    sirim: { cn: 'SIRIM 马来西亚强制认证', en: 'Standard and Industrial Research Institute of Malaysia', short: '马来西亚电器认证', cat: '主体经营', plain: '马来西亚对插头、家用商用电器、灯具、通信设备实施的强制安全认证与贴标制度。', pitfall: '发马来西亚电器接单前要确认买家本地清关是否需 SIRIM 批文及测试报告配合。' },
+    weee: { cn: 'WEEE 欧盟电子回收指令', en: 'Waste Electrical and Electronic Equipment', short: '欧盟电子废弃物回收', cat: '主体经营', plain: '欧盟要求所有带电产品机身和包装须印“带叉垃圾桶”标志，并由进口商/电商卖家注册承担废旧回收义务。', pitfall: '出口欧盟小家电漏印带叉垃圾桶标志会被海关扣货或电商平台直接下架！' },
+    epr: { cn: 'EPR 生产者责任延伸', en: 'Extended Producer Responsibility', short: '欧洲环保回收注册', cat: '主体经营', plain: '德法等欧洲国家要求把产品和包装卖进当地的责任主体（通常为进口商或跨境直发卖家）注册并缴纳包装/电池/电器回收费。', pitfall: '常规 B2B FOB/CIF 下通常由欧盟进口商负责 EPR，做跨境直发（DDP/电商）则须自行合规注册。' },
+    eori: { cn: 'EORI 欧盟海关清关号', en: 'Economic Operators Registration and Identification', short: '欧盟企业清关号', cat: '报关单证', plain: '欧洲企业在欧盟海关做进出口清关时的唯一身份证号，就像中国企业的海关注册编码。', pitfall: '发往欧洲的快递单和商业发票上，务必找买家要齐其 EORI 号，否则包裹和海运货都会卡在欧盟海关！' },
+    vat_eu: { cn: 'VAT 欧洲增值税', en: 'Value Added Tax', short: '欧洲进口增值税', cat: '财税合规', plain: '欧洲国家在货物进口清关和本地销售环节征收的消费流转税（各国税率不同，以当地官方最新税率为准）。', pitfall: 'FOB/CIF/DAP 下目的国进口 VAT 归买家交；如果稀里糊涂签了 DDP，这笔动辄 19%–20% 的税就会砸到你头上！' },
+    ioss: { cn: 'IOSS 欧盟小额税务通道', en: 'Import One-Stop Shop', short: '欧盟150欧以下小包税号', cat: '财税合规', plain: '欧盟为货值不超过 150 欧元的跨境小包直邮设立的增值税代收代缴一站式通道，可加快清关避免买家收货时被二次收手续费。', pitfall: '超过 150 欧元的 B2B 大货或样品不能走 IOSS，须按正常商业进口报关缴税。' },
+    awb: { cn: 'AWB 航空运单', en: 'Air Waybill', short: '空运单/不控货权', cat: '订舱物流', plain: '航空公司或空运货代签发的空运托运单据，**不是物权凭证**，货到机场后收货人凭身份证件和通知即可直接提货。', pitfall: '空运速度极快且 AWB 不能像海运提单那样控货权，发空运大货务必收齐 100% 全款后再起飞！' },
+    smgs: { cn: 'SMGS 国际铁路运单', en: 'SMGS Railway Consignment Note', short: '国际铁路运单/不控货权', cat: '订舱物流', plain: '中欧班列等跨境铁路运输使用的国际联运单据，与空运单一样**不具备海运提单那种强物权控货属性**。', pitfall: '发中欧班列铁运大货，绝不能套用海运“见副本付 70% 尾款”的惯性思维，务必收齐货款或用可靠保控方式！' },
+    cr_express: { cn: 'CR Express 中欧班列', en: 'China Railway Express', short: '中欧铁路班列', cat: '订舱物流', plain: '从中国直达欧洲及中亚各国的国际货运铁路专线，时效约 15–25 天，介于海运（35–45 天）和空运（3–7 天）之间。', pitfall: '适合怕海运太慢、又嫌空运太贵的中高货值货物，但要提前留意沿线换装口岸拥堵及铁路运单控货问题。' },
+    demurrage: { cn: 'Demurrage 滞港费', en: 'Port Demurrage Charge', short: '目的港滞港超期费', cat: '订舱物流', plain: '集装箱卸在目的港码头堆场超过免费堆存期后，码头和船公司按天阶梯暴涨收取的“超期占地罚款”。', pitfall: '买家拖延付款不提货或单据出错卡关，滞港费几周就能滚成几千美元甚至超过货值！' },
+    detention: { cn: 'Detention 滞箱费', en: 'Container Detention Charge', short: '船公司超期用箱费', cat: '订舱物流', plain: '把船公司的集装箱拉出码头超过免费用箱期（Free Time）仍未空箱归还，船公司按天收取的租金罚金。', pitfall: '订舱时尽量向船公司申请 14 天目的港免用箱期（Free Detention），给买家充裕清关拆箱时间！' },
+    baf: { cn: 'BAF 燃油附加费', en: 'Bunker Adjustment Factor', short: '海运燃油附加费', cat: '订舱物流', plain: '船公司随国际油价波动在基础海运费之外加收的燃油补贴费用。', pitfall: '询 CIF/CFR 海运费时务必问清“是否已含 BAF/PSS 等所有附加费（All-in 价）”，防货代出账单才层层加钱。' },
+    pss: { cn: 'PSS 旺季附加费', en: 'Peak Season Surcharge', short: '海运旺季附加费', cat: '订舱物流', plain: '每年欧美圣诞备货季或中国春节前爆舱期，船公司临时加收的旺季涨价附加费。', pitfall: '旺季报 CIF 务必缩短报价有效期至 5–7 天，并注明海运旺季附加费按订舱当期实报实销。' },
+    wm_billing: { cn: 'W/M 体积重量择大计费', en: 'Weight or Measurement (1 CBM = 1,000 kg)', short: '散货按重或按方择大算', cat: '订舱物流', plain: '海运拼柜（LCL）常用计费规则：按 1 吨（1,000 kg）和 1 立方米（1 CBM）换算，哪个数字大就按哪个收运费（计费吨 RT）。', pitfall: '发五金钢材等重货走拼柜，体积虽只有 2 方但重 5 吨，运费会按 5 计费吨算，绝不能只按 2 方估价！' },
+    lg_guarantee: { cn: 'L/G 银行保函 / 保函', en: 'Letter of Guarantee', short: '担保保函', cat: '资金收付', plain: '银行或企业出具的书面担保承诺书（如电放保函、履约保函、预付款保函），承诺若出违约/纠纷愿按约定赔付。', pitfall: '签署任何保函前看清金额上限与失效期，电放保函更必须在尾款实账入账后才签发！' },
+    bill_exchange: { cn: 'B/E 汇票', en: 'Bill of Exchange / Draft', short: '结算付款汇票', cat: '资金收付', plain: '信用证（L/C）或托收（D/P、D/A）中，卖家开出要求银行或买家见票即付/远期付款的书面票据。', pitfall: '汇票金额、大小写、出票日期与付款人抬头必须与信用证条款字字相符，错一字即不符点！' },
+    cisg: { cn: 'CISG 国际货物销售合同公约', en: 'UN Convention on Contracts for the International Sale of Goods', short: '联合国国际买卖公约', cat: '合同签约', plain: '中国、美国、德国等 90 多国共同加入的国际贸易“默认法律底本”：合同没写明排除时，跨境买卖纠纷常自动适用 CISG。', pitfall: 'CISG 对根本违约、减价、通知瑕疵期限有明确规则，重要订单最好在合同里写明准据法与仲裁条款。' },
+    sinosure: { cn: 'SINOSURE 中信保', en: 'China Export & Credit Insurance Corporation', short: '中国出口信用保险', cat: '资金收付', plain: '中国政策性官方出口信用保险机构：帮出口商调查海外买家信用并承保买家破产、拖欠或政治拒付造成的收汇坏账。', pitfall: '老客放 O/A 赊销前必须先投保中信保并拿到买家授信限额，且严格按保单按时出运申报，违规则拒赔！' },
+    b2b_b2c: { cn: 'B2B / B2C 外贸模式', en: 'Business-to-Business / Business-to-Consumer', short: '批发对企业/零售对个人', cat: '主体经营', plain: 'B2B 是把货批量卖给海外经销商/门店/工厂（客单大、走一般贸易退税）；B2C 是把单件货直接卖给海外个人消费者。', pitfall: '新手 SOHO 做 B2B 批单现金流稳、售后少；若兼做 B2C 零售则须额外面对海外退货、小包税务与高频客服。' },
+    dtc: { cn: 'DTC 品牌独立站', en: 'Direct-to-Consumer Independent Store', short: '直面消费者独立站', cat: '客户开发', plain: '自己建官网商城直接面向海外买家获客卖货或接 B2B 批发询盘，客户数据和邮箱全攥在自己手里不受平台抽成和封店控制。', pitfall: '独立站本身不带自然流量，需要持续靠内容、SEO、社媒或广告精准引流，切忌花大钱做完网站就干等。' },
+    fba: { cn: 'FBA 亚马逊物流仓', en: 'Fulfillment by Amazon', short: '亚马逊海外代发仓', cat: '订舱物流', plain: '卖家先把货批量头程海运/空运发进亚马逊海外仓库，海外买家下单后由亚马逊自动拣货派送。', pitfall: 'FBA 须严格遵守亚马逊纸箱限重、条码（FNSKU）贴标和长期仓储费规则，压货滞销会吞掉全部利润！' },
+    roi: { cn: 'ROI 投入产出比', en: 'Return on Investment', short: '投入产出回报率', cat: '成本利润', plain: '衡量一笔推广费、展会费或售后投入值不值的尺子：公式通常为 `(净收益 ÷ 投入成本) × 100%` 或直接算净赚倍数。', pitfall: '开发客户投广告/平台前务必算清转化漏斗和单客毛利，绝不盲目砸几万块买没精准流量的推广包。' },
+    kpi_funnel: { cn: '询盘转化漏斗', en: 'Inquiry Conversion Funnel', short: '获客到成交转化率', cat: '客户开发', plain: '把“开发信/曝光 → 收到有效询盘 → 寄样/报价 → 正式成交 → 复购”每一步的占比算出来，精准定位卡在哪一环。', pitfall: '有询盘没寄样多半是报价或信任问题；寄样多不下单多半是样品质量、运费或跟进节奏问题。' }
   };
 
   Object.keys(EXTRA_GLOSSARY).forEach(function (k) {
@@ -389,6 +428,10 @@
     // 1. 英文多词与缩写（严格区分大小写 + 英文边界，按长度降序优先匹配）
     { pat: 'FREIGHT PREPAID', key: 'freight_prepaid', ascii: true },
     { pat: 'FREIGHT COLLECT', key: 'freight_collect', ascii: true },
+    { pat: 'CR Express', key: 'cr_express', ascii: true },
+    { pat: 'Demurrage', key: 'demurrage', ascii: true },
+    { pat: 'Detention', key: 'detention', ascii: true },
+    { pat: 'SINOSURE', key: 'sinosure', ascii: true },
     { pat: 'Incoterms 2020', key: 'incoterms', ascii: true },
     { pat: 'Incoterms', key: 'incoterms', ascii: true },
     { pat: 'Shipping Instruction', key: 'si_booking', ascii: true },
@@ -426,10 +469,20 @@
     { pat: 'CCPIT', key: 'ccpit', ascii: true },
     { pat: 'SOLAS', key: 'solas', ascii: true },
     { pat: 'SWIFT', key: 'swift', ascii: true },
+    { pat: 'REACH', key: 'reach', ascii: true },
+    { pat: 'SABER', key: 'saber', ascii: true },
+    { pat: 'SIRIM', key: 'sirim', ascii: true },
     { pat: 'SGS/BV', key: 'sgs_bv', ascii: true },
     { pat: 'HS 编码', key: 'hs_code', ascii: true },
     { pat: 'HS编码', key: 'hs_code', ascii: true },
     { pat: 'RCEP', key: 'rcep', ascii: true },
+    { pat: 'RoHS', key: 'rohs', ascii: true },
+    { pat: 'UKCA', key: 'ukca', ascii: true },
+    { pat: 'WEEE', key: 'weee', ascii: true },
+    { pat: 'EORI', key: 'eori', ascii: true },
+    { pat: 'IOSS', key: 'ioss', ascii: true },
+    { pat: 'SMGS', key: 'smgs', ascii: true },
+    { pat: 'CISG', key: 'cisg', ascii: true },
     { pat: '20GP', key: 'c20gp', ascii: true },
     { pat: '40GP', key: 'c40gp', ascii: true },
     { pat: '40HQ', key: 'c40hq', ascii: true },
@@ -444,6 +497,25 @@
     { pat: 'CFR', key: 'cfr', ascii: true },
     { pat: 'EXW', key: 'exw', ascii: true },
     { pat: 'DDP', key: 'ddp', ascii: true },
+    { pat: 'FCA', key: 'fca', ascii: true },
+    { pat: 'DAP', key: 'dap', ascii: true },
+    { pat: 'DPU', key: 'dpu', ascii: true },
+    { pat: 'FAS', key: 'fas', ascii: true },
+    { pat: 'CPT', key: 'cpt', ascii: true },
+    { pat: 'CIP', key: 'cip', ascii: true },
+    { pat: 'DDU', key: 'ddu', ascii: true },
+    { pat: 'FCC', key: 'fcc', ascii: true },
+    { pat: 'PSE', key: 'pse', ascii: true },
+    { pat: 'EPR', key: 'epr', ascii: true },
+    { pat: 'VAT', key: 'vat_eu', ascii: true },
+    { pat: 'AWB', key: 'awb', ascii: true },
+    { pat: 'BAF', key: 'baf', ascii: true },
+    { pat: 'PSS', key: 'pss', ascii: true },
+    { pat: 'B2B', key: 'b2b_b2c', ascii: true },
+    { pat: 'B2C', key: 'b2b_b2c', ascii: true },
+    { pat: 'DTC', key: 'dtc', ascii: true },
+    { pat: 'FBA', key: 'fba', ascii: true },
+    { pat: 'ROI', key: 'roi', ascii: true },
     { pat: 'MOQ', key: 'moq', ascii: true },
     { pat: 'CBM', key: 'cbm', ascii: true },
     { pat: 'FCL', key: 'fcl', ascii: true },
@@ -466,6 +538,9 @@
     { pat: 'BEC', key: 'bec', ascii: true },
     { pat: 'CRM', key: 'crm', ascii: true },
     { pat: 'RFQ', key: 'inquiry', ascii: true },
+    { pat: 'W/M', key: 'wm_billing', ascii: true },
+    { pat: 'L/G', key: 'lg_guarantee', ascii: true },
+    { pat: 'B/E', key: 'bill_exchange', ascii: true },
     { pat: 'B/L', key: 'bl', ascii: true },
     { pat: 'L/C', key: 'lc', ascii: true },
     { pat: 'T/T', key: 'tt', ascii: true },
@@ -484,6 +559,8 @@
     { pat: 'SC', key: 'sales_contract', ascii: true },
     { pat: 'PO', key: 'purchase_contract', ascii: true },
     { pat: 'CE', key: 'ce_cert', ascii: true },
+    { pat: 'UL', key: 'ul_cert', ascii: true },
+    { pat: 'KC', key: 'kc_cert', ascii: true },
     { pat: 'BV', key: 'sgs_bv', ascii: true },
 
     // 2. 纯中文专业术语（不重复加中文括号，直接附可点小问号 ?）
@@ -547,16 +624,39 @@
     { pat: '截关', key: 'cutoff', ascii: false },
     { pat: '法检', key: 'inspection', ascii: false },
     { pat: '报检', key: 'inspection', ascii: false },
+    { pat: '滞港费', key: 'demurrage', ascii: false },
+    { pat: '滞箱费', key: 'detention', ascii: false },
+    { pat: '中信保', key: 'sinosure', ascii: false },
+    { pat: '中欧班列', key: 'cr_express', ascii: false },
+    { pat: '航空运单', key: 'awb', ascii: false },
+    { pat: '铁路运单', key: 'smgs', ascii: false },
+    { pat: '独立站', key: 'dtc', ascii: false },
     { pat: '电放', key: 'telex_release', ascii: false },
     { pat: '提单', key: 'bl', ascii: false }
   ];
 
+  // 新增 10 大实战模块 + 全流程模拟订单专题（供专项练习直达）
+  const MODULES = [
+    { id: 'm1',     name: '国际贸易术语进阶', sub: 'FCA/DAP/DPU/FAS/CPT/CIP 与多币种报价' },
+    { id: 'm2',     name: '海外市场准入合规', sub: 'CE/RoHS/UL/FCC/PSE/SABER/EPR/标签' },
+    { id: 'm3',     name: '外贸英文邮件实战', sub: '开发信/询盘/报价/催款/投诉与译文换算' },
+    { id: 'm4',     name: '单证实操与找茬',   sub: 'PI/CI/PL/B/L 逐项找错与单单差异核对' },
+    { id: 'm5',     name: '付款与资金风控精算', sub: 'L/C 不符点/赊销坏账/汇率与资金缺口' },
+    { id: 'm6',     name: '异常订单应急处置', sub: '工厂延期/不良返工/拒付弃货/滞港止损' },
+    { id: 'm7',     name: '多式联运与国际物流', sub: '空运/铁路/快递/W/M 散货与目的港费用' },
+    { id: 'm8',     name: '客户开发与转化分析', sub: '客户分层/渠道选型/跟进节奏与 ROI' },
+    { id: 'm9',     name: '涉外合同与争议实务', sub: '质量标准/索赔举证/CISG 与英文条款识读' },
+    { id: 'm10',    name: '跨境业务模式对比', sub: '小额试单/样品单/B2B 平台/DTC/FBA' },
+    { id: 'm_case', name: '全流程实战模拟大单', sub: '12 关连续情景：从询盘到退税复盘' }
+  ];
+
   window.QUIZ_BANK = {
     CHAPTERS: CHAPTERS,
+    MODULES: MODULES,
     GLOSSARY: GLOSSARY,
     INLINE_TERMS: INLINE_TERMS,
     TIPS: TIPS,
     SECRET_PAPERS: SECRET_PAPERS,
-    QUESTIONS: [] // 由 questions-p1.js, questions-p2.js, questions-p3.js 注入 326 题
+    QUESTIONS: [] // 由 questions-p1.js ~ questions-p6.js 注入约 604 题
   };
 })();

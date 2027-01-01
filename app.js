@@ -5,6 +5,7 @@
   const BANK = window.QUIZ_BANK;
   const QUESTIONS = BANK.QUESTIONS;
   const CHAPTERS = BANK.CHAPTERS;
+  const MODULES = Array.isArray(BANK.MODULES) ? BANK.MODULES : [];
   const GLOSSARY = BANK.GLOSSARY;
   const TIPS = BANK.TIPS;
   const SECRET_PAPERS = BANK.SECRET_PAPERS;
@@ -14,6 +15,9 @@
 
   const CH_BY_ID = {};
   CHAPTERS.forEach(function (c) { CH_BY_ID[c.id] = c; });
+
+  const MOD_BY_ID = {};
+  MODULES.forEach(function (m) { MOD_BY_ID[m.id] = m; });
 
   const STORAGE_KEY = 'soho_quiz_v1_state';
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -266,6 +270,10 @@
   }
 
   function annotateHtml(rawText, seen) {
+    return annotateHtmlCore(rawText, seen).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function annotateHtmlCore(rawText, seen) {
     var str = String(rawText == null ? '' : rawText);
     if (!INLINE_REGEX || !str) return escHtml(str);
     if (!seen) seen = {};
@@ -684,7 +692,7 @@
         stopExamTimer();
         return;
       }
-      route.exam.remainSec -= 1;
+      route.exam.remainSec = Math.max(0, Math.ceil((route.exam.startTime + route.exam.limitSec * 1000 - Date.now()) / 1000));
       var timerEl = document.getElementById('examTimerDisplay');
       if (timerEl) {
         timerEl.textContent = '⏱ ' + formatTime(route.exam.remainSec);
@@ -1023,7 +1031,7 @@
           '</div>' +
           '<div class="hero-metrics">' +
             '<div class="hero-tagline">' +
-              '<span class="hero-sub">14 章 SOHO 精选题库</span>' +
+              '<span class="hero-sub">14 章 + 10 大实战专题</span>' +
               '<span class="streak-pill">🔥 连续 ' + st.streakDays + ' 天</span>' +
             '</div>' +
             '<div class="hero-kpi-grid">' +
@@ -1075,7 +1083,7 @@
           '<button type="button" class="grid-tile" data-nav="special">' +
             '<span class="tile-icon tile-c2">🎯</span>' +
             '<span class="tile-name">专项练习</span>' +
-            '<span class="tile-hint">题型/难度/未做</span>' +
+            '<span class="tile-hint">10大专题/模拟单</span>' +
           '</button>' +
           '<button type="button" class="grid-tile" data-nav="wrongfav">' +
             '<span class="tile-icon tile-c3">📕' + (st.wrongCount > 0 ? '<i class="tile-badge">' + st.wrongCount + '</i>' : '') + '</span>' +
@@ -1173,7 +1181,26 @@
     var cntUnseen = QUESTIONS.filter(function (q) { return !state.records[q.id] || state.records[q.id].attempts === 0; }).length;
     var cntWrong = Object.keys(state.wrongBook).filter(function (id) { return !!Q_BY_ID[id]; }).length;
 
+    var modHtml = '';
+    if (MODULES.length > 0) {
+      var modTiles = MODULES.map(function (m) {
+        var mCnt = QUESTIONS.filter(function (q) { return q.mod === m.id; }).length;
+        return (
+          '<button type="button" class="special-tile" data-special="mod:' + m.id + '">' +
+            '<div class="special-tile-top"><span class="special-tile-name">' + escHtml(m.name) + '</span><span class="special-tile-cnt">' + mCnt + ' 题</span></div>' +
+            '<span class="special-tile-sub">' + escHtml(m.sub) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+      modHtml =
+        '<section class="card-panel">' +
+          '<div class="panel-header"><h2 class="panel-title">实战进阶专题（10 大模块 + 全流程模拟单）</h2><span class="panel-sub">真实单证/英文/算账/异常处置</span></div>' +
+          '<div class="special-grid">' + modTiles + '</div>' +
+        '</section>';
+    }
+
     elMain.innerHTML =
+      modHtml +
       '<section class="card-panel">' +
         '<div class="panel-header"><h2 class="panel-title">按题型专项突破</h2><span class="panel-sub">精准攻克各类考法</span></div>' +
         '<div class="special-grid">' +
@@ -1927,7 +1954,7 @@
     };
     if (ok) qz.rightCnt += 1; else qz.wrongCnt += 1;
     if (qz.mode === 'sequential') {
-      state.seqIndex = qz.idx;
+      state.seqIndex = Math.min(qz.idx + 1, qz.ids.length - 1);
       saveState();
     }
     render();
@@ -2063,7 +2090,11 @@
     if (spEl) {
       var code = spEl.getAttribute('data-special');
       var ids = [], title = '专项练习';
-      if (code.indexOf('type:') === 0) {
+      if (code.indexOf('mod:') === 0) {
+        var mId = code.split(':')[1];
+        ids = QUESTIONS.filter(function (q) { return q.mod === mId; }).map(function (q) { return q.id; });
+        title = (MOD_BY_ID[mId] ? MOD_BY_ID[mId].name : mId);
+      } else if (code.indexOf('type:') === 0) {
         var tp = code.split(':')[1];
         ids = QUESTIONS.filter(function (q) { return q.type === tp; }).map(function (q) { return q.id; });
         title = TYPE_LABEL[tp] + '专项';
@@ -2438,6 +2469,16 @@
     importJsonString: function (str) { return importBackupObject(JSON.parse(str)); },
     getSecretPaperIds: function (id) { return SECRET_PAPER_MAP[id] || []; }
   };
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || route.view !== 'exam_run' || !route.exam) return;
+    var ex = route.exam;
+    ex.remainSec = Math.max(0, Math.ceil((ex.startTime + ex.limitSec * 1000 - Date.now()) / 1000));
+    if (ex.remainSec === 0) {
+      showToast('考试时间已到，系统自动交卷！');
+      gradeAndFinishExam();
+    }
+  });
 
   /* ========== 初始化启动 ========== */
   applyFontSize(state.fontSize);

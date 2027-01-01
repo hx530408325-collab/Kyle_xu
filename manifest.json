@@ -1,7 +1,7 @@
 {
   "name": "外贸 SOHO 刷题宝典",
   "short_name": "SOHO刷题",
-  "description": "驾考宝典式外贸 SOHO 14 章 326 题离线刷题宝典，支持错题自动消错、模拟考试与考前密卷",
+  "description": "驾考宝典式外贸 SOHO 14 章 + 10 大实战模块 604 题离线刷题宝典，支持词汇注解、错题自动消错、模拟考试与考前密卷",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -14,7 +14,7 @@
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

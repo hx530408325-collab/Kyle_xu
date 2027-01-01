@@ -1,65 +1,37 @@
-/* 外贸 SOHO 刷题宝典 - iOS / Android PWA 离线缓存 Service Worker */
-const CACHE_NAME = 'soho-quiz-pwa-v2.0';
+/* 外贸 SOHO 刷题宝典离线缓存 */
+const CACHE_PREFIX = 'soho-quiz:' + self.registration.scope + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './styles.css',
-  './glossary-tips.js',
-  './questions-p1.js',
-  './questions-p2.js',
-  './questions-p3.js',
-  './app.js',
-  './manifest.json',
-  './icon.svg'
+  './index.html', './styles.css', './glossary-tips.js',
+  './questions-p1.js', './questions-p2.js', './questions-p3.js',
+  './questions-p4.js', './questions-p5.js', './questions-p6.js',
+  './app.js', './manifest.json', './icon.svg'
 ];
-
+const ASSET_URLS = new Set(CORE_ASSETS.map(function (p) { return new URL(p, self.registration.scope).href; }));
 self.addEventListener('install', function (event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(CORE_ASSETS);
-    }).then(function () {
-      return self.skipWaiting();
-    })
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(function (cache) {
+    return cache.addAll(CORE_ASSETS.map(function (p) { return new Request(p, { cache: 'reload' }); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
-
 self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; })
-            .map(function (k) { return caches.delete(k); })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    }).then(function () {
-      return self.clients.matchAll({ includeUncontrolled: true });
-    }).then(function (clients) {
-      clients.forEach(function (client) {
-        client.postMessage({ type: 'SOHO_OFFLINE_READY' });
-      });
-    })
-  );
+  event.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) {
+      return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME;
+    }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }).then(function () {
+    return self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+  }).then(function (clients) {
+    clients.forEach(function (client) { client.postMessage({ type: 'SOHO_OFFLINE_READY' }); });
+  }));
 });
-
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
-      if (cached) return cached;
-      return fetch(event.request).then(function (resp) {
-        if (resp && resp.status === 200 && resp.type === 'basic') {
-          var copy = resp.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(event.request, copy);
-          });
-        }
-        return resp;
-      }).catch(function () {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
-  );
+  var url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.href.indexOf(self.registration.scope) !== 0) return;
+  var isHome = url.href === self.registration.scope;
+  var key = isHome ? new URL('./index.html', self.registration.scope).href : url.href;
+  if (!ASSET_URLS.has(key)) return;
+  event.respondWith(caches.open(CACHE_NAME).then(function (cache) {
+    return cache.match(key).then(function (cached) { return cached || fetch(event.request); });
+  }));
 });
