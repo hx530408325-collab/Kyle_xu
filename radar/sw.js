@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'kyle-xu-radar-v3';
+const CACHE = 'kyle-xu-radar-v4';
 const SCOPE = self.registration.scope;
 const absolute = name => new URL(name, SCOPE).href;
 const SHELL = absolute('index.html');
@@ -55,7 +55,17 @@ self.addEventListener('fetch', event => {
   if (plain === SNAPSHOT) {
     event.respondWith(snapshot(request));
   } else if (request.mode === 'navigate' && (plain === SCOPE || plain === SHELL)) {
-    event.respondWith(caches.open(CACHE).then(cache => cache.match(SHELL)).then(hit => hit || fetch(request)));
+    // 页面外壳联网优先: 发新版后手机刷新就能拿到, 不被旧缓存卡住; 离线才用缓存
+    event.respondWith(fetch(request).then(async response => {
+      if (response.ok) {
+        const cache = await caches.open(CACHE);
+        try { await cache.put(SHELL, response.clone()); } catch (_) {}
+      }
+      return response;
+    }).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match(SHELL)) || Response.error();
+    }));
   } else if (ASSETS.includes(plain)) {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(plain)).then(hit => hit || fetch(request)));
   }
