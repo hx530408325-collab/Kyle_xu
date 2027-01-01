@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102f2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="外贸情报雷达">
+<title>全球外贸情报雷达</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFP0lEQVR42u3d243bMBSE4VOCS0gBC6SMFJBCUlBaCNJBUkFayfO+xoABI9DK1I2XmcMfmMddryh9S1I8lBy3z2+ErCY4BQQcBBwEHAQcBBwEHAQcBBwEHAQchICDgIOAg4CDgIOAg4CDgIOAg4CDEHAQcBBwEHAQcBBwEHAQcBBwpMu3n99Xw5kJHBwKOOgV6F3y4uhwCWdQEphASXIcCpcnH5FIw4JDAofNNUhAJGDBoSbBYXquTQ87OMUcvDeONFM8r4YEJ5TmuOLIuv74bNenr1/uAcfUHUahgbI+Ahn4cMIxSXH8AeIeWR+BjLEylH3EtDIGbvBZyJD1EfPIOHT521lZlaHpI9LLqHhpq3xUAYeaj0gso93QcPqTyzL+9/Hj7697wFEfR7c74UN/aI+MB46HDHBUljFkgWTPH90p456njOGDS6SRobNNsIoMhclHIKODj0Msnn3GcB/2OPT3kK5S+P3+55lVGVPjyCpjtWhSkPHIgoWIj3CXoV9X25Tx7D/KKx/gyCPj47/+RRz9fQQyWtfVFj6O4hjoYwyO9GXbwtU9gePxCflxXLy0jjIWPk7IGNV5hFG34StjsZJxAseQziNcuo00MlZvWfcX5Hr6CLqNnjIKix+CnUfQbVSp7+8vpF3x0bnzCP1uo8Nuj+vbBA8NJRd9ZMOh020cuvA7f/joJKNK5wGOl7/4nOf3GTgKv7tnKCkPELIjS+iPKQUZ+33U3UN6UcZigJAdWcKu21hdROpZuS1UXA/dr17vPGbHsdltlHG03tR+cSVDfGQJ2TFlc7axiaPpDfDiIp1b4LrSeWTAUbfb2D/naC3j42ME55Y+lUcWURybv6Ugo/qi+Iw4hhRvLWSIjyy6OASrMK/uV2tVTMBhXIUprGTUqphMhKPRhGNgt9GoXKI57RDF4SWjYjkNHGY4WpdLLuJo5yMyzUYHyqhVLpGadkSa2WiLbqN/uWQzfe7YwbGdoysZFXGMXc5JiOP0ca4Wa06XS/b/8KjJ2Xgcne9jT5+pV08ZnVv6XMUheM/viqPnbPSVjP2PkywQ9Dx+cLQ9TSdw6PR84BiJQ2SLAjjAAQ5wgCPHhFR8eXdGHCK3svqbm4xxuC+CWeBghdTmMfzOBw8OcIBDtWSvfOT2OHLsBOuwu1GwseAABxuMtWXMiCPZowlqOFo3ioeaBsuQnY3yOOTgm5RRi35COPoPqP2/n9br/HjjuJm8Ir3Kq6RkW+f38hadMzjwCPv0i36vfRLxUev7hJQHTb8Xxp37EMFvJ9WvIlm+anLUFa3rTL+E5PqS2iuXtu5LarN2Gzdeb13xh/MtAfNi/Dovxlcu0XngSPyVGikrR3wZj019rn9ZgK/xeuMMSOCYvPPw6jZufHUoDRfCcZvjS4dF6nOWOKby4dve4HzR0mw4LHy4NzMSnDhBIsMrt944EvvIISMDDikiIpXbDDiS+UgmYzyOdhV5XxY6c+1IM6sfQqTFH9KZQuXE0boKL7vbIyGODtvE6+4hFd/Ung1Ht8dMdu716rkxTHZZTwjHbcRjjEO2Cbos+GrhSLOpJ0ergzNFe51wKBdNpmpmcOJooB+O3EOMRbuC/zCaY4wjkw+vhgRnloPPgMPXh+lhB/+FHGoqHBbnPcE8KZjiwSItjg4bLIyOARwj91uI/FFwGOzKyb3GnxPH5qaNUZ8DDj8raht/wJGtdwEHAQch4CDgIOAg4CDgIOAg4CDgIOAg4CDgIAQcBBwEHAQcBBwEHAQcBBwEHAQchICDgIOAg4CDgIOAg4CD+OYfTT1pNpUbZfYAAAAASUVORK5CYII=">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script defer src="calculator.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt=""><span>外贸情报雷达<small>全球货物贸易 · 手机版</small></span></div>
+  <span id="conn" class="conn" role="status">正在检查…</span>
+</header>
+<div id="offlineBar" class="offline-bar" hidden>当前离线：显示的是上次保存的数据，不是最新数据。联网后打开页面会自动更新。</div>
+<div id="dataMeta" class="data-meta">数据加载中…</div>
+
+<main>
+  <section id="page-rank" class="page">
+    <h1>中国进出口</h1>
+    <p class="sub">看中国和哪些市场做生意、哪些品类变化最大。年度数据，各国申报有滞后。</p>
+    <div class="panel controls">
+      <label>榜单<select id="rankMode"><option value="partner">贸易伙伴</option><option value="chapter">HS 商品章</option></select></label>
+      <label>方向<select id="rankFlow"><option value="X">中国出口</option><option value="M">中国进口</option></select></label>
+      <label>年份<select id="rankYear"></select></label>
+      <label>排序<select id="rankSort"><option value="usd">金额</option><option value="kg">净重</option><option value="yoy">同比涨幅</option></select></label>
+    </div>
+    <div class="actions"><button id="rankCsv" type="button">导出 CSV</button></div>
+    <div id="rankResult" class="result"></div>
+  </section>
+
+  <section id="page-product" class="page" hidden>
+    <h1>商品研究</h1>
+    <p class="sub">搜常用品类（如钻头、卷尺、扎带、手套）或 HS 编码，看走势、主要目的地和来源地。</p>
+    <div class="panel controls">
+      <label class="wide">搜索品类<input id="prodSearch" type="search" placeholder="钻头 / 卷尺 / 8207" autocomplete="off"></label>
+      <label>人民币汇率（1美元=）<input id="fx" type="number" inputmode="decimal" step="0.01" min="0" value="7.20"></label>
+    </div>
+    <div id="prodList" class="chips"></div>
+    <div id="prodResult" class="result"></div>
+  </section>
+
+  <section id="page-market" class="page" hidden>
+    <h1>市场分析</h1>
+    <p class="sub">东南亚和中亚重点市场：自全球进口 vs 自中国进口，看中国货占比。</p>
+    <div class="panel controls">
+      <label>国家<select id="mktCountry"></select></label>
+      <label>年份<select id="mktYear"></select></label>
+    </div>
+    <div class="actions"><button id="mktCsv" type="button">导出 CSV</button><button id="mktWatch" type="button">加入关注</button></div>
+    <div id="mktResult" class="result"></div>
+  </section>
+
+  <section id="page-watch" class="page" hidden>
+    <h1>我的关注</h1>
+    <p class="sub">关注存在这台手机里。每次打开页面会自动联网检查新数据，有变化会在这里标出来。</p>
+    <div id="watchResult" class="result"></div>
+  </section>
+
+  <section id="page-cost" class="page" hidden>
+    <h1>成本与利润试算</h1>
+    <p class="sub">离线也能算。税费不清楚就留空并勾选「未知」，结果会提示是试算。</p>
+    <form id="costForm" class="panel controls">
+      <label>数量（件/公斤）<input name="quantity" type="number" inputmode="decimal" required value="1000"></label>
+      <label>采购单价（元）<input name="material" type="number" inputmode="decimal" step="0.01" required value="10"></label>
+      <label>损耗率 %<input name="loss" type="number" inputmode="decimal" step="0.1" value="2"></label>
+      <label>汇率（1外币=人民币）<input name="fx" type="number" inputmode="decimal" step="0.01" required value="7.20"></label>
+      <label>售价（外币/件）<input name="price" type="number" inputmode="decimal" step="0.01" required value="2"></label>
+      <div id="feeFields" class="wide"></div>
+      <button class="primary wide" type="submit">计算</button>
+    </form>
+    <div id="costResult" class="result"></div>
+  </section>
+
+  <section id="page-about" class="page" hidden>
+    <h1>数据与安装</h1>
+    <div class="panel prose" id="aboutBox"></div>
+    <div class="panel prose">
+      <h2>关税与新闻</h2>
+      <p>静态版不自动查关税（查不到就显示未知，不编造）。请到官方入口逐项核对：</p>
+      <ul>
+        <li><a href="https://online.customs.gov.cn/ociswebserver/pages/jckspsl/index.html" target="_blank" rel="noopener">中国海关进出口税率</a></li>
+        <li><a href="http://stats.customs.gov.cn/" target="_blank" rel="noopener">中国海关统计（每月20日开放上月明细）</a></li>
+        <li><a href="https://www.mofcom.gov.cn/zcfb/dwmygl/index.html" target="_blank" rel="noopener">商务部对外贸易</a></li>
+        <li><a href="https://comtrade.un.org/en/api-docs" target="_blank" rel="noopener">UN Comtrade 数据说明</a></li>
+      </ul>
+      <h2>添加到 iPhone 主屏幕</h2>
+      <ol>
+        <li>用 Safari 打开本页网址</li>
+        <li>点底部「分享」按钮</li>
+        <li>选「添加到主屏幕」，点「添加」</li>
+      </ol>
+      <p>之后点主屏幕图标全屏打开。首次联网打开后，页面、关注清单、成本试算和上次数据离线可用；查新统计期仍需联网。</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="主导航">
+  <a href="#rank" data-page="rank" class="active">中国进出口</a>
+  <a href="#product" data-page="product">商品</a>
+  <a href="#market" data-page="market">市场</a>
+  <a href="#watch" data-page="watch">关注</a>
+  <a href="#cost" data-page="cost">试算</a>
+  <a href="#about" data-page="about">数据</a>
+</nav>
+</body>
+</html>
