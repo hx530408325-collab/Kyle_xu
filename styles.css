@@ -1810,8 +1810,61 @@ body {
 .main-view.has-bottom-bar {
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
-button, .opt-btn, .grid-tile, .big-entry-card, .term-chip {
+button, .opt-btn, .grid-tile, .big-entry-card, .term-chip, .inline-qmark {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* ========== 行内专业词汇注解：CIF（成本+保险+运费）? ========== */
+.inline-term-cn {
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.88em;
+}
+
+.inline-qmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #eaf3ff;
+  border: 1.5px solid #2563eb;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  margin: 0 3px 0 2px;
+  vertical-align: 1px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.14s, transform 0.1s;
+}
+
+/* 手机端扩大隐形热区至 ~31x31px，单手点小问号不误触选项 */
+.inline-qmark::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.inline-qmark:hover, .inline-qmark:active {
+  background: #2563eb;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.opt-btn .inline-term-cn {
+  color: #5b6b82;
+}
+
+.opt-btn.correct .inline-term-cn {
+  color: #166534;
+}
+
+.opt-btn.wrong .inline-term-cn {
+  color: #991b1b;
 }

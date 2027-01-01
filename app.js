@@ -238,6 +238,144 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* ========== 行内专业词汇自动注解引擎：CIF（成本+保险+运费）? ========== */
+  var INLINE_MAP = {};
+  var INLINE_REGEX = null;
+  (function initInlineAnnotator() {
+    var list = Array.isArray(BANK.INLINE_TERMS) ? BANK.INLINE_TERMS.slice() : [];
+    list.sort(function (a, b) { return b.pat.length - a.pat.length; });
+    var pats = [];
+    list.forEach(function (item) {
+      if (!item || !item.pat || !GLOSSARY[item.key]) return;
+      if (!INLINE_MAP[item.pat]) {
+        INLINE_MAP[item.pat] = item;
+        pats.push(item.pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      }
+    });
+    if (pats.length > 0) {
+      INLINE_REGEX = new RegExp(pats.join('|'), 'g');
+    }
+  })();
+
+  function isAsciiWordChar(ch) {
+    return !!ch && /[A-Za-z0-9_]/.test(ch);
+  }
+
+  function buildQMark(termKey, label) {
+    return '<span role="button" tabindex="0" class="inline-qmark" data-term="' + termKey + '" aria-label="查看' + escHtml(label) + '注解">?</span>';
+  }
+
+  function annotateHtml(rawText, seen) {
+    var str = String(rawText == null ? '' : rawText);
+    if (!INLINE_REGEX || !str) return escHtml(str);
+    if (!seen) seen = {};
+
+    INLINE_REGEX.lastIndex = 0;
+    var out = '';
+    var cursor = 0;
+    var m;
+
+    while ((m = INLINE_REGEX.exec(str)) !== null) {
+      var idx = m.index;
+      if (idx < cursor) continue;
+      var tok = m[0];
+      var end = idx + tok.length;
+      var entry = INLINE_MAP[tok];
+      if (!entry) continue;
+
+      // 英文缩写严格检查左右字母数字边界，防止误匹配（如 PORT 中的 PO、CIF 中的 CI）
+      if (entry.ascii) {
+        var prevCh = idx > 0 ? str.charAt(idx - 1) : '';
+        var nextCh = end < str.length ? str.charAt(end) : '';
+        if (isAsciiWordChar(prevCh) || isAsciiWordChar(nextCh)) {
+          continue;
+        }
+      }
+
+      // 同一题内同一术语只标注第一次
+      if (seen[entry.key]) continue;
+      var tObj = GLOSSARY[entry.key];
+      if (!tObj) continue;
+      seen[entry.key] = true;
+
+      out += escHtml(str.slice(cursor, idx));
+      var qHtml = buildQMark(entry.key, tObj.cn);
+
+      var after = str.slice(end);
+      var before = str.slice(0, idx);
+
+      if (entry.ascii) {
+        // 情况 A：原题缩写后本身已带中文括号解释，如 EXW（工厂交货） -> 保留原括号，仅在右括号后加 ?
+        var openA = after.charAt(0);
+        if (openA === '（' || openA === '(') {
+          var closeCharA = openA === '（' ? '）' : ')';
+          var closePosA = after.indexOf(closeCharA);
+          if (closePosA > 0 && closePosA <= 28) {
+            out += escHtml(tok + after.slice(0, closePosA + 1)) + qHtml;
+            cursor = end + closePosA + 1;
+            INLINE_REGEX.lastIndex = cursor;
+            continue;
+          }
+        }
+        // 情况 B：缩写夹在中文词之后的括号里，如 商业发票（CI） -> 不重复加中文，在右括号后加 ?
+        var bLast = before.length > 0 ? before.charAt(before.length - 1) : '';
+        var aFirst = after.charAt(0);
+        if ((bLast === '（' && aFirst === '）') || (bLast === '(' && aFirst === ')')) {
+          out += escHtml(tok + aFirst) + qHtml;
+          cursor = end + 1;
+          INLINE_REGEX.lastIndex = cursor;
+          continue;
+        }
+        // 情况 B2：缩写后紧跟空格与同义中文词（如 O/A 赊销、D/P 付款交单、L/C 信用证、FCL 整柜）-> 不重复加括号，在中文词后加 ?
+        var spMatch = after.match(/^(\s*)([\u4e00-\u9fa5]{2,8})/);
+        if (spMatch) {
+          var cnTail = spMatch[2];
+          var matchedTailLen = 0;
+          for (var tl = cnTail.length; tl >= 2; tl--) {
+            var subCn = cnTail.slice(0, tl);
+            var subEntry = INLINE_MAP[subCn];
+            if (subEntry && subEntry.key === entry.key) {
+              matchedTailLen = spMatch[1].length + tl;
+              break;
+            }
+          }
+          if (matchedTailLen > 0) {
+            out += escHtml(tok + after.slice(0, matchedTailLen)) + qHtml;
+            cursor = end + matchedTailLen;
+            INLINE_REGEX.lastIndex = cursor;
+            continue;
+          }
+        }
+        // 情况 C（默认）：裸英文缩写/专业词 -> 显示为 CIF（成本+保险+运费）?
+        var shortCn = tObj.short || tObj.cn;
+        out += escHtml(tok) + '<span class="inline-term-cn">（' + escHtml(shortCn) + '）</span>' + qHtml;
+        cursor = end;
+      } else {
+        // 纯中文术语：若紧跟同义英文缩写括号（如 商业发票（CI） / 海运提单（B/L）），把 ? 放到右括号后更顺眼
+        var openC = after.charAt(0);
+        if (openC === '（' || openC === '(') {
+          var closeCharC = openC === '（' ? '）' : ')';
+          var closePosC = after.indexOf(closeCharC);
+          if (closePosC > 0 && closePosC <= 32) {
+            var inside = after.slice(1, closePosC).trim();
+            var innerEntry = INLINE_MAP[inside];
+            if ((innerEntry && innerEntry.key === entry.key) || /^[A-Za-z0-9/\s.\-]+$/.test(inside)) {
+              out += escHtml(tok + after.slice(0, closePosC + 1)) + qHtml;
+              cursor = end + closePosC + 1;
+              INLINE_REGEX.lastIndex = cursor;
+              continue;
+            }
+          }
+        }
+        out += escHtml(tok) + qHtml;
+        cursor = end;
+      }
+    }
+
+    out += escHtml(str.slice(cursor));
+    return out;
+  }
+
   function highlightText(text, kw) {
     var safe = escHtml(text);
     if (!kw) return safe;
@@ -1296,6 +1434,9 @@
       }
     }
 
+    // 同一道题内共享去重表（题干 -> 选项 -> 解析，同一术语仅首次标注）
+    var qSeen = {};
+
     // 题目元信息标签
     html +=
       '<div class="quiz-meta-row">' +
@@ -1304,10 +1445,10 @@
         '<span class="badge badge-orange">难度：' + q.diff + '</span>' +
         (q.hot ? '<span class="badge badge-red">易错高频</span>' : '') +
       '</div>' +
-      '<h2 class="quiz-stem">' + (ctx.idx + 1) + '. ' + escHtml(q.q) + '</h2>' +
+      '<h2 class="quiz-stem">' + (ctx.idx + 1) + '. ' + annotateHtml(q.q, qSeen) + '</h2>' +
       '<div class="options-list">';
 
-    // 选项按钮列表
+    // 选项按钮列表（使用 div[role=button] 避免原生 disabled button 吞掉行内小问号 ? 的点击事件）
     q.options.forEach(function (optText, i) {
       var cls = 'opt-btn';
       var statusIcon = '';
@@ -1328,12 +1469,13 @@
         cls += ' selected';
       }
 
+      var locked = !isExam && submitted;
       html +=
-        '<button type="button" class="' + cls + '" data-opt-idx="' + i + '" ' + (!isExam && submitted ? 'disabled' : '') + '>' +
+        '<div role="button" tabindex="0" class="' + cls + (locked ? ' is-locked' : '') + '" data-opt-idx="' + i + '"' + (locked ? ' data-locked="1" aria-disabled="true"' : '') + '>' +
           '<span class="opt-key">' + LETTERS[i] + '</span>' +
-          '<span class="opt-text">' + escHtml(optText) + '</span>' +
+          '<span class="opt-text">' + annotateHtml(optText, qSeen) + '</span>' +
           (statusIcon ? '<span class="opt-status-icon">' + statusIcon + '</span>' : '') +
-        '</button>';
+        '</div>';
     });
 
     html += '</div>';
@@ -1349,7 +1491,7 @@
         '</div>';
     }
 
-    // 练习模式答完自动展开解析 + 可点 ? 术语条
+    // 练习模式答完自动展开解析 + 行内注解 + 关联术语条
     if (!isExam && submitted) {
       html +=
         '<div class="exp-box ' + (isRight ? 'is-right' : 'is-wrong') + '">' +
@@ -1360,7 +1502,7 @@
           '</div>' +
           (removedNotice ? '<div style="font-size:13px;font-weight:700;color:#15803d;margin-bottom:6px;">' + escHtml(removedNotice) + '</div>' : '') +
           '<div class="exp-label">白话解析</div>' +
-          '<p class="exp-text">' + escHtml(q.exp) + '</p>';
+          '<p class="exp-text">' + annotateHtml(q.exp, qSeen) + '</p>';
 
       if (q.terms && q.terms.length > 0) {
         html += '<div class="terms-row"><span class="terms-row-title">关联术语（点 ? 看解释）：</span>';
@@ -1423,6 +1565,7 @@
         var origIdx = r.details.indexOf(d) + 1;
         var ch = CH_BY_ID[q.ch];
         var cls = d.ok ? 'review-item' : (d.empty ? 'review-item rev-empty' : 'review-item rev-wrong');
+        var rSeen = {};
         html +=
           '<div class="' + cls + '">' +
             '<div class="q-list-top">' +
@@ -1432,12 +1575,12 @@
               '</div>' +
               '<span class="badge ' + (d.ok ? 'badge-green' : 'badge-red') + '">' + (d.ok ? '答对' : (d.empty ? '未答' : '答错')) + '</span>' +
             '</div>' +
-            '<div style="font-weight:700;font-size:14.5px;margin:6px 0;">' + escHtml(q.q) + '</div>' +
+            '<div style="font-weight:700;font-size:14.5px;margin:6px 0;">' + annotateHtml(q.q, rSeen) + '</div>' +
             '<div class="review-ans-line">' +
               '<span style="color:' + (d.ok ? 'var(--green)' : 'var(--red)') + '">你的选择：' + formatAns(q, d.pick) + '</span>' +
               '<span style="color:var(--green)">正确答案：' + formatAns(q, q.ans) + '</span>' +
             '</div>' +
-            '<p class="exp-text" style="font-size:13.5px;color:var(--text-sub);"><strong>解析：</strong>' + escHtml(q.exp) + '</p>';
+            '<p class="exp-text" style="font-size:13.5px;color:var(--text-sub);"><strong>解析：</strong>' + annotateHtml(q.exp, rSeen) + '</p>';
 
         if (q.terms && q.terms.length > 0) {
           html += '<div class="terms-row">';
@@ -1835,9 +1978,10 @@
   document.addEventListener('click', function (ev) {
     var target = ev.target;
 
-    // 术语 ? 标签（用 span role=button 避免嵌套 button 错乱）
+    // 术语 ? 标签（优先级最高，点小问号弹窗看注解，不误触外层选项）
     var termEl = target.closest('[data-term]');
     if (termEl) {
+      ev.preventDefault();
       ev.stopPropagation();
       openTermModal(termEl.getAttribute('data-term'));
       return;
@@ -1845,7 +1989,7 @@
 
     // 选项按钮
     var optEl = target.closest('[data-opt-idx]');
-    if (optEl && !optEl.disabled) {
+    if (optEl && !optEl.disabled && !optEl.hasAttribute('data-locked')) {
       handleOptionClick(parseInt(optEl.getAttribute('data-opt-idx'), 10));
       return;
     }

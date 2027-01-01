@@ -1,5 +1,5 @@
 /* 外贸 SOHO 刷题宝典 - iOS / Android PWA 离线缓存 Service Worker */
-const CACHE_NAME = 'soho-quiz-pwa-v1.0';
+const CACHE_NAME = 'soho-quiz-pwa-v2.0';
 const CORE_ASSETS = [
   './',
   './index.html',

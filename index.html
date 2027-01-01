@@ -135,18 +135,30 @@
   <script src="questions-p3.js"></script>
   <script src="app.js"></script>
 
-  <!-- PWA Service Worker 离线缓存注册（HTTPS / localhost 下自动缓存全部 326 题） -->
+  <!-- PWA Service Worker 离线缓存注册（HTTPS / localhost 下自动缓存全部 326 题与词汇注解） -->
   <script>
     (function () {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloaded = false;
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+            if (reg && reg.update && navigator.onLine !== false) {
+              reg.update().catch(function () {});
+            }
+          }).catch(function () {});
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (hadController && !reloaded) {
+            reloaded = true;
+            window.location.reload();
+          }
         });
         navigator.serviceWorker.addEventListener('message', function (ev) {
           if (ev.data && ev.data.type === 'SOHO_OFFLINE_READY') {
             var t = document.getElementById('toast');
             if (t) {
-              t.textContent = '已完成离线缓存（326 题），以后没网也能刷！';
+              t.textContent = '已更新至离线最新版（含词汇注解），没网也能刷！';
               t.classList.remove('hidden');
               setTimeout(function () { t.classList.add('hidden'); }, 3200);
             }
