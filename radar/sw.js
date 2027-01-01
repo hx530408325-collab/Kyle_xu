@@ -1,36 +1,63 @@
 'use strict';
-/* 离线策略:
-   - 页面/脚本/样式/图标: cache-first (首次联网打开后离线可用)
-   - data/snapshot.json: network-first, 失败用缓存的上次快照 */
-const CACHE = 'trade-radar-v1';
-const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'calculator.js',
-  'manifest.webmanifest', 'icon.svg', 'data/snapshot.json'];
+const CACHE = 'kyle-xu-radar-v3';
+const SCOPE = self.registration.scope;
+const absolute = name => new URL(name, SCOPE).href;
+const SHELL = absolute('index.html');
+const SNAPSHOT = absolute('data/snapshot.json');
+const ASSETS = ['index.html','app.css','app.js','calculator.js','live-config.js','live.js',
+  'english-terms.js','english.js','manifest.webmanifest','icon.svg'].map(absolute);
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(url => new Request(url, {cache:'reload'})));
+    try {
+      await cache.add(new Request(SNAPSHOT, {cache:'reload'}));
+    } catch (_) {
+      const old = await caches.match(SNAPSHOT);
+      if (old?.ok) await cache.put(SNAPSHOT, old);
+      // The shell and the local dictionary are usable if a first snapshot is temporarily unavailable.
+    }
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key === 'trade-radar-v1' ||
+      (key.startsWith('kyle-xu-radar-v') && key !== CACHE)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.endsWith('data/snapshot.json')) {
-    e.respondWith(fetch(e.request)
-      .then((resp) => {
-        const copy = resp.clone();
-        caches.open(CACHE).then((c) => c.put('data/snapshot.json', copy));
-        return resp;
-      })
-      .catch(() => caches.match('data/snapshot.json')));
-    return;
+
+async function snapshot(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request);
+    if (response.ok && (response.headers.get('Content-Type') || '').includes('json')) {
+      try { await cache.put(SNAPSHOT, response.clone()); } catch (_) { /* Still serve the response. */ }
+      return response;
+    }
+  } catch (_) { /* Fall back to the last published snapshot. */ }
+  const saved = await cache.match(SNAPSHOT);
+  if (!saved) return new Response(null, {status:503});
+  const headers = new Headers(saved.headers);
+  headers.set('X-Radar-Snapshot-Cache', '1');
+  return new Response(saved.body, {status:saved.status, headers});
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || !url.href.startsWith(SCOPE)) return;
+  const plain = url.origin + url.pathname;
+  if (plain === SNAPSHOT) {
+    event.respondWith(snapshot(request));
+  } else if (request.mode === 'navigate' && (plain === SCOPE || plain === SHELL)) {
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(SHELL)).then(hit => hit || fetch(request)));
+  } else if (ASSETS.includes(plain)) {
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(plain)).then(hit => hit || fetch(request)));
   }
-  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then((hit) =>
-    hit || fetch(e.request).then((resp) => {
-      const copy = resp.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy));
-      return resp;
-    })));
 });
+

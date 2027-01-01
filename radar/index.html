@@ -15,6 +15,10 @@
 <link rel="stylesheet" href="app.css">
 <script defer src="calculator.js"></script>
 <script defer src="app.js"></script>
+<script defer src="live-config.js"></script>
+<script defer src="live.js"></script>
+<script defer src="english-terms.js"></script>
+<script defer src="english.js"></script>
 </head>
 <body>
 <header class="top">
@@ -81,6 +85,48 @@
     <div id="costResult" class="result"></div>
   </section>
 
+  <section id="page-live" class="page" hidden>
+    <h1>实时查询</h1>
+    <p class="sub">联网读取 UN Comtrade 最近已发布的各国申报汇总。统计有滞后，每个边缘节点最多缓存 6 小时。这里显示滞后的统计平均价，实时市场行情与厂家报价请另外查询。</p>
+    <form id="liveForm" class="panel controls">
+      <label>申报国<select name="reporter" required></select></label>
+      <label>贸易方向<select name="flow"><option value="X">出口</option><option value="M">进口</option></select></label>
+      <label>贸易伙伴<select name="partner" required></select></label>
+      <label>统计频率<select name="freq"><option value="A">年度</option><option value="M">月度</option></select></label>
+      <label>统计期<select name="periodMode"><option value="latest">最近已发布</option><option value="fixed">指定统计期</option></select></label>
+      <label hidden>年份<select name="year" disabled></select></label>
+      <label hidden>月份<select name="month" disabled></select></label>
+      <label>HS 编码<input name="hs" value="TOTAL" required autocapitalize="characters" spellcheck="false" placeholder="如 8207 或 TOTAL"></label>
+      <label>参考汇率（人民币／美元）<input name="fx" type="number" inputmode="decimal" value="7.20" min="0.000001" max="1000" step="any"></label>
+      <button type="submit" class="primary wide">查询 UN Comtrade</button>
+    </form>
+    <div class="chips live-shortcuts" id="liveShortcuts" aria-label="常用品类快捷查询"></div>
+    <p class="note">支持任意国际 HS 2、4、6 位代码；更长的本国税号不会被自动截断，请先选定对应的国际六位编码再查。中国在本页仅查年度。部分伙伴国有月度数据，已核实泰国 2025 年 10 月可查，更晚统计期以接口返回为准。</p>
+    <div id="liveResult" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="page-english" class="page" hidden>
+    <h1>外贸英语</h1>
+    <p class="sub">用中文、英文或缩写搜词，点开看解释和双语例句。</p>
+    <div class="panel controls">
+      <label>搜词<input type="search" id="englishSearch" placeholder="如 FOB、装箱单、follow up" autocomplete="off"></label>
+      <label>分类<select id="englishCategory"><option value="">全部分类</option></select></label>
+    </div>
+    <div class="english-status">
+      <p class="note" id="englishCount" aria-live="polite"></p>
+      <p class="note" id="englishNotice" role="status"></p>
+    </div>
+    <div id="englishResults" class="result english-results"></div>
+  </section>
+
+  <section id="page-more" class="page" hidden>
+    <h1>更多工具</h1>
+    <div class="panel prose more-links">
+      <a href="#watch">我的关注 <span aria-hidden="true">›</span></a>
+      <a href="#cost">成本与利润试算 <span aria-hidden="true">›</span></a>
+      <a href="#about">数据与安装 <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
   <section id="page-about" class="page" hidden>
     <h1>数据与安装</h1>
     <div class="panel prose" id="aboutBox"></div>
@@ -99,18 +145,20 @@
         <li>点底部「分享」按钮</li>
         <li>选「添加到主屏幕」，点「添加」</li>
       </ol>
-      <p>之后点主屏幕图标全屏打开。首次联网打开后，页面、关注清单、成本试算和上次数据离线可用；查新统计期仍需联网。</p>
+      <p>之后点主屏幕图标全屏打开。首次联网打开后，页面、外贸英语、关注清单、成本试算和上次快照离线可用；查新统计期仍需联网。</p>
     </div>
   </section>
 </main>
 
 <nav class="bottom-nav" aria-label="主导航">
-  <a href="#rank" data-page="rank" class="active">中国进出口</a>
+  <a href="#rank" data-page="rank" class="active">排行</a>
   <a href="#product" data-page="product">商品</a>
   <a href="#market" data-page="market">市场</a>
-  <a href="#watch" data-page="watch">关注</a>
-  <a href="#cost" data-page="cost">试算</a>
-  <a href="#about" data-page="about">数据</a>
+  <a href="#live" data-page="live">实时</a>
+  <a href="#english" data-page="english" aria-label="外贸英语">英语</a>
+  <a href="#more" data-page="more">更多</a>
 </nav>
 </body>
 </html>
+
+

@@ -3,7 +3,7 @@
    数据: UN Comtrade 公共预览, 由 GitHub Actions 每月预抓为 data/snapshot.json
    (浏览器无法直连 Comtrade: 无 CORS)。打开页面自动检查最新快照;
    离线时用 service worker 缓存的上次快照, 并明确提示。 */
-const COUNTRIES = {"4": "阿富汗", "472": "Africa CAMEU region, nes", "248": "Åland Islands ", "8": "Albania", "12": "Algeria", "16": "American Samoa", "20": "Andorra", "24": "Angola", "660": "Anguilla", "10": "Antarctica", "28": "Antigua and Barbuda", "886": "Arab Rep. of Yemen (...1990)", "899": "Areas, nes", "32": "阿根廷", "51": "Armenia", "533": "Aruba", "36": "澳大利亚", "40": "奥地利", "31": "Azerbaijan", "44": "Bahamas", "48": "巴林", "50": "孟加拉国", "52": "Barbados", "112": "Belarus", "56": "比利时", "58": "Belgium-Luxembourg (...1998)", "84": "Belize", "204": "Benin", "60": "Bermuda", "64": "Bhutan", "68": "Bolivia (Plurinational State of)", "535": "Bonaire", "70": "Bosnia Herzegovina", "72": "Botswana", "74": "Bouvet Island", "80": "Br. Antarctic Terr.", "86": "Br. Indian Ocean Terr.", "92": "Br. Virgin Isds", "76": "巴西", "96": "文莱", "100": "保加利亚", "837": "Bunkers", "854": "Burkina Faso", "108": "Burundi", "132": "Cabo Verde", "471": "CACM, nes", "116": "柬埔寨", "120": "Cameroon", "124": "加拿大", "129": "Caribbean, nes", "136": "Cayman Isds", "140": "Central African Rep.", "148": "Chad", "830": "Channel Islands ", "152": "智利", "156": "中国", "344": "中国香港", "446": "中国澳门", "162": "Christmas Isds", "166": "Cocos Isds", "170": "哥伦比亚", "174": "Comoros", "178": "Congo", "184": "Cook Isds", "188": "Costa Rica", "384": "Côte d'Ivoire", "191": "Croatia", "192": "Cuba", "531": "Curaçao", "196": "Cyprus", "203": "捷克", "200": "Czechoslovakia (...1992)", "408": "Dem. People's Rep. of Korea", "278": "Dem. Rep. of Germany (...1990)", "180": "Dem. Rep. of the Congo", "866": "Dem. Rep. of Vietnam (...1974)", "720": "Dem. Yemen (...1990)", "208": "丹麦", "262": "Djibouti", "212": "Dominica", "214": "Dominican Rep.", "588": "East and West Pakistan (...1971)", "221": "Eastern Europe, nes", "218": "Ecuador", "818": "埃及", "222": "El Salvador", "226": "Equatorial Guinea", "232": "Eritrea", "233": "Estonia", "748": "Eswatini", "231": "Ethiopia", "230": "Ethiopia (...1992)", "697": "Europe EFTA, nes", "492": "Europe EU, nes", "234": "Faroe Isds", "238": "Falkland Isds (Malvinas)", "280": "Fed. Rep. of Germany (...1990)", "242": "Fiji", "246": "芬兰", "260": "Fr. South Antarctic Terr.", "251": "France", "838": "Free Zones", "254": "French Guiana (Overseas France)", "258": "French Polynesia", "583": "FS Micronesia", "266": "Gabon", "270": "Gambia", "268": "Georgia", "276": "德国", "288": "Ghana", "292": "Gibraltar", "300": "希腊", "304": "Greenland", "308": "Grenada", "312": "Guadeloupe (Overseas France)", "316": "Guam", "320": "Guatemala", "831": "Guernsey", "324": "Guinea", "624": "Guinea-Bissau", "328": "Guyana", "332": "Haiti", "334": "Heard Island and McDonald Islands", "336": "Holy See (Vatican City State)", "340": "Honduras", "348": "匈牙利", "352": "Iceland", "699": "India", "356": "印度", "360": "印度尼西亚", "364": "伊朗", "368": "伊拉克", "372": "爱尔兰", "833": "Isle of Man ", "376": "以色列", "380": "意大利", "388": "Jamaica", "392": "日本", "832": "Jersey", "400": "约旦", "398": "哈萨克斯坦", "404": "肯尼亚", "296": "Kiribati", "412": "Kosovo", "414": "科威特", "417": "吉尔吉斯斯坦", "473": "LAIA, nes", "418": "老挝", "428": "Latvia", "422": "Lebanon", "426": "Lesotho", "430": "Liberia", "434": "Libya", "438": "Liechtenstein ", "440": "Lithuania", "442": "Luxembourg", "450": "Madagascar", "454": "Malawi", "458": "马来西亚", "462": "Maldives", "466": "Mali", "470": "Malta", "584": "Marshall Isds", "474": "Martinique (Overseas France)", "478": "Mauritania", "480": "Mauritius", "175": "Mayotte (Overseas France)", "250": "法国", "484": "墨西哥", "488": "Midway Islands", "496": "蒙古", "499": "Montenegro", "500": "Montserrat", "504": "Morocco", "508": "Mozambique", "104": "缅甸", "580": "N. Mariana Isds", "516": "Namibia", "520": "Naoero", "524": "Nepal", "528": "荷兰", "530": "Netherlands Antilles (...2010)", "532": "Netherlands Antilles and Aruba (...1985)", "536": "Neutral Zone", "540": "New Caledonia", "554": "New Zealand", "558": "Nicaragua", "562": "Niger", "566": "尼日利亚", "570": "Niue", "574": "Norfolk Isds", "637": "North America and Central America, nes", "807": "North Macedonia", "290": "Northern Africa, nes", "579": "Norway", "578": "挪威", "527": "Oceania, nes", "512": "阿曼", "577": "Other Africa, nes", "490": "其他亚洲地区", "568": "Other Europe, nes", "582": "Pacific Isds (...1991)", "586": "巴基斯坦", "585": "Palau", "591": "Panama", "590": "Panama, excl.Canal Zone (...1977)", "592": "Panama-Canal-Zone (...1977)", "598": "Papua New Guinea", "600": "Paraguay", "459": "Peninsula Malaysia (...1963)", "604": "秘鲁", "608": "菲律宾", "612": "Pitcairn", "616": "波兰", "620": "葡萄牙", "630": "Puerto Rico ", "634": "卡塔尔", "410": "韩国", "498": "Rep. of Moldova", "868": "Rep. of Vietnam (...1974)", "636": "Rest of America, nes", "638": "Réunion (Overseas France)", "717": "Rhodesia Nyas (...1964)", "642": "罗马尼亚", "643": "俄罗斯", "646": "Rwanda", "647": "Ryukyu Isd", "461": "Sabah (...1963)", "652": "Saint Barthélemy", "654": "Saint Helena", "659": "Saint Kitts and Nevis", "658": "Saint Kitts, Nevis and Anguilla (...1980)", "662": "Saint Lucia", "534": "Saint Maarten", "663": "Saint Martin (French part) ", "666": "Saint Pierre and Miquelon", "670": "Saint Vincent and the Grenadines", "882": "Samoa", "674": "San Marino", "678": "Sao Tome and Principe", "457": "Sarawak", "682": "沙特阿拉伯", "686": "Senegal", "688": "Serbia", "891": "Serbia and Montenegro (...2005)", "690": "Seychelles", "694": "Sierra Leone", "698": "Sikkim, Protectorate of India (...1974)", "702": "新加坡", "703": "Slovakia", "705": "Slovenia", "90": "Solomon Isds", "706": "Somalia", "710": "南非", "239": "South Georgia and the South Sandwich Islands", "728": "South Sudan", "711": "Southern African Customs Union (...1999)", "724": "西班牙", "839": "Special Categories", "144": "Sri Lanka", "275": "State of Palestine", "729": "Sudan", "736": "Sudan (...2011)", "740": "Suriname", "744": "Svalbard and Jan Mayen Islands ", "752": "瑞典", "756": "瑞士", "757": "Switzerland", "760": "Syria", "158": "中国台湾", "762": "塔吉克斯坦", "835": "Tanganyika (...1964)", "764": "泰国", "626": "东帝汶", "768": "Togo", "772": "Tokelau", "776": "Tonga", "780": "Trinidad and Tobago", "788": "Tunisia", "792": "土耳其", "795": "土库曼斯坦", "796": "Turks and Caicos Isds", "798": "Tuvalu", "800": "Uganda", "804": "乌克兰", "784": "阿联酋", "826": "英国", "834": "United Rep. of Tanzania", "581": "United States Minor Outlying Islands", "840": "美国（代码 840）", "858": "Uruguay", "849": "US Misc. Pacific Isds", "850": "US Virgin Isds (...1980)", "842": "美国及波多黎各、美属维尔京群岛（842）", "841": "USA and Puerto Rico (...1980)", "810": "USSR (...1990)", "860": "乌兹别克斯坦", "548": "Vanuatu", "862": "Venezuela", "704": "越南", "872": "Wake Island", "876": "Wallis and Futuna Isds", "879": "Western Asia, nes", "732": "Western Sahara", "0": "全球", "887": "Yemen", "890": "Yugoslavia (...1991)", "894": "Zambia", "836": "Zanzibar and Pemba Isd (...1964)", "716": "Zimbabwe"};
+const COUNTRIES = {"4": "阿富汗", "472": "Africa CAMEU region, nes", "248": "Åland Islands ", "8": "Albania", "12": "Algeria", "16": "American Samoa", "20": "Andorra", "24": "Angola", "660": "Anguilla", "10": "Antarctica", "28": "Antigua and Barbuda", "886": "Arab Rep. of Yemen (...1990)", "899": "Areas, nes", "32": "阿根廷", "51": "Armenia", "533": "Aruba", "36": "澳大利亚", "40": "奥地利", "31": "Azerbaijan", "44": "Bahamas", "48": "巴林", "50": "孟加拉国", "52": "Barbados", "112": "Belarus", "56": "比利时", "58": "Belgium-Luxembourg (...1998)", "84": "Belize", "204": "Benin", "60": "Bermuda", "64": "Bhutan", "68": "Bolivia (Plurinational State of)", "535": "Bonaire", "70": "Bosnia Herzegovina", "72": "Botswana", "74": "Bouvet Island", "80": "Br. Antarctic Terr.", "86": "Br. Indian Ocean Terr.", "92": "Br. Virgin Isds", "76": "巴西", "96": "文莱", "100": "保加利亚", "837": "Bunkers", "854": "Burkina Faso", "108": "Burundi", "132": "Cabo Verde", "471": "CACM, nes", "116": "柬埔寨", "120": "Cameroon", "124": "加拿大", "129": "Caribbean, nes", "136": "Cayman Isds", "140": "Central African Rep.", "148": "Chad", "830": "Channel Islands ", "152": "智利", "156": "中国", "344": "中国香港", "446": "中国澳门", "162": "Christmas Isds", "166": "Cocos Isds", "170": "哥伦比亚", "174": "Comoros", "178": "Congo", "184": "Cook Isds", "188": "Costa Rica", "384": "Côte d'Ivoire", "191": "Croatia", "192": "Cuba", "531": "Curaçao", "196": "Cyprus", "203": "捷克", "200": "Czechoslovakia (...1992)", "408": "Dem. People's Rep. of Korea", "278": "Dem. Rep. of Germany (...1990)", "180": "Dem. Rep. of the Congo", "866": "Dem. Rep. of Vietnam (...1974)", "720": "Dem. Yemen (...1990)", "208": "丹麦", "262": "Djibouti", "212": "Dominica", "214": "Dominican Rep.", "588": "East and West Pakistan (...1971)", "221": "Eastern Europe, nes", "218": "Ecuador", "818": "埃及", "222": "El Salvador", "226": "Equatorial Guinea", "232": "Eritrea", "233": "Estonia", "748": "Eswatini", "231": "Ethiopia", "230": "Ethiopia (...1992)", "697": "Europe EFTA, nes", "492": "Europe EU, nes", "234": "Faroe Isds", "238": "Falkland Isds (Malvinas)", "280": "Fed. Rep. of Germany (...1990)", "242": "Fiji", "246": "芬兰", "260": "Fr. South Antarctic Terr.", "251": "France", "838": "Free Zones", "254": "French Guiana (Overseas France)", "258": "French Polynesia", "583": "FS Micronesia", "266": "Gabon", "270": "Gambia", "268": "Georgia", "276": "德国", "288": "Ghana", "292": "Gibraltar", "300": "希腊", "304": "Greenland", "308": "Grenada", "312": "Guadeloupe (Overseas France)", "316": "Guam", "320": "Guatemala", "831": "Guernsey", "324": "Guinea", "624": "Guinea-Bissau", "328": "Guyana", "332": "Haiti", "334": "Heard Island and McDonald Islands", "336": "Holy See (Vatican City State)", "340": "Honduras", "348": "匈牙利", "352": "Iceland", "699": "印度", "356": "印度（历史代码，至1974年）", "360": "印度尼西亚", "364": "伊朗", "368": "伊拉克", "372": "爱尔兰", "833": "Isle of Man ", "376": "以色列", "380": "意大利", "388": "Jamaica", "392": "日本", "832": "Jersey", "400": "约旦", "398": "哈萨克斯坦", "404": "肯尼亚", "296": "Kiribati", "412": "Kosovo", "414": "科威特", "417": "吉尔吉斯斯坦", "473": "LAIA, nes", "418": "老挝", "428": "Latvia", "422": "Lebanon", "426": "Lesotho", "430": "Liberia", "434": "Libya", "438": "Liechtenstein ", "440": "Lithuania", "442": "Luxembourg", "450": "Madagascar", "454": "Malawi", "458": "马来西亚", "462": "Maldives", "466": "Mali", "470": "Malta", "584": "Marshall Isds", "474": "Martinique (Overseas France)", "478": "Mauritania", "480": "Mauritius", "175": "Mayotte (Overseas France)", "250": "法国", "484": "墨西哥", "488": "Midway Islands", "496": "蒙古", "499": "Montenegro", "500": "Montserrat", "504": "Morocco", "508": "Mozambique", "104": "缅甸", "580": "N. Mariana Isds", "516": "Namibia", "520": "Naoero", "524": "Nepal", "528": "荷兰", "530": "Netherlands Antilles (...2010)", "532": "Netherlands Antilles and Aruba (...1985)", "536": "Neutral Zone", "540": "New Caledonia", "554": "New Zealand", "558": "Nicaragua", "562": "Niger", "566": "尼日利亚", "570": "Niue", "574": "Norfolk Isds", "637": "North America and Central America, nes", "807": "North Macedonia", "290": "Northern Africa, nes", "579": "Norway", "578": "挪威", "527": "Oceania, nes", "512": "阿曼", "577": "Other Africa, nes", "490": "其他亚洲地区", "568": "Other Europe, nes", "582": "Pacific Isds (...1991)", "586": "巴基斯坦", "585": "Palau", "591": "Panama", "590": "Panama, excl.Canal Zone (...1977)", "592": "Panama-Canal-Zone (...1977)", "598": "Papua New Guinea", "600": "Paraguay", "459": "Peninsula Malaysia (...1963)", "604": "秘鲁", "608": "菲律宾", "612": "Pitcairn", "616": "波兰", "620": "葡萄牙", "630": "Puerto Rico ", "634": "卡塔尔", "410": "韩国", "498": "Rep. of Moldova", "868": "Rep. of Vietnam (...1974)", "636": "Rest of America, nes", "638": "Réunion (Overseas France)", "717": "Rhodesia Nyas (...1964)", "642": "罗马尼亚", "643": "俄罗斯", "646": "Rwanda", "647": "Ryukyu Isd", "461": "Sabah (...1963)", "652": "Saint Barthélemy", "654": "Saint Helena", "659": "Saint Kitts and Nevis", "658": "Saint Kitts, Nevis and Anguilla (...1980)", "662": "Saint Lucia", "534": "Saint Maarten", "663": "Saint Martin (French part) ", "666": "Saint Pierre and Miquelon", "670": "Saint Vincent and the Grenadines", "882": "Samoa", "674": "San Marino", "678": "Sao Tome and Principe", "457": "Sarawak", "682": "沙特阿拉伯", "686": "Senegal", "688": "Serbia", "891": "Serbia and Montenegro (...2005)", "690": "Seychelles", "694": "Sierra Leone", "698": "Sikkim, Protectorate of India (...1974)", "702": "新加坡", "703": "Slovakia", "705": "Slovenia", "90": "Solomon Isds", "706": "Somalia", "710": "南非", "239": "South Georgia and the South Sandwich Islands", "728": "South Sudan", "711": "Southern African Customs Union (...1999)", "724": "西班牙", "839": "Special Categories", "144": "Sri Lanka", "275": "State of Palestine", "729": "Sudan", "736": "Sudan (...2011)", "740": "Suriname", "744": "Svalbard and Jan Mayen Islands ", "752": "瑞典", "756": "瑞士", "757": "Switzerland", "760": "Syria", "158": "中国台湾", "762": "塔吉克斯坦", "835": "Tanganyika (...1964)", "764": "泰国", "626": "东帝汶", "768": "Togo", "772": "Tokelau", "776": "Tonga", "780": "Trinidad and Tobago", "788": "Tunisia", "792": "土耳其", "795": "土库曼斯坦", "796": "Turks and Caicos Isds", "798": "Tuvalu", "800": "Uganda", "804": "乌克兰", "784": "阿联酋", "826": "英国", "834": "United Rep. of Tanzania", "581": "United States Minor Outlying Islands", "840": "美国（代码 840）", "858": "Uruguay", "849": "US Misc. Pacific Isds", "850": "US Virgin Isds (...1980)", "842": "美国及波多黎各、美属维尔京群岛（842）", "841": "USA and Puerto Rico (...1980)", "810": "USSR (...1990)", "860": "乌兹别克斯坦", "548": "Vanuatu", "862": "Venezuela", "704": "越南", "872": "Wake Island", "876": "Wallis and Futuna Isds", "879": "Western Asia, nes", "732": "Western Sahara", "0": "全球", "887": "Yemen", "890": "Yugoslavia (...1991)", "894": "Zambia", "836": "Zanzibar and Pemba Isd (...1964)", "716": "Zimbabwe"};
 const CHAPTERS = {"01": "活动物", "02": "肉及食用杂碎", "03": "鱼及水产品", "04": "乳品蛋蜂蜜", "05": "其他动物产品", "06": "活植物及花卉", "07": "食用蔬菜", "08": "水果及坚果", "09": "咖啡茶及香料", "10": "谷物", "11": "制粉产品", "12": "油籽及工业或药用植物", "13": "虫胶树胶等", "14": "编结用植物材料", "15": "动植物油脂", "16": "肉及水产制品", "17": "糖及糖食", "18": "可可及制品", "19": "谷物及乳制品加工食品", "20": "蔬果加工食品", "21": "杂项食品", "22": "饮料酒醋", "23": "食品工业残渣及饲料", "24": "烟草", "25": "盐硫磺石料", "26": "矿砂矿渣", "27": "矿物燃料", "28": "无机化学品", "29": "有机化学品", "30": "药品", "31": "肥料", "32": "染料颜料及涂料", "33": "香料及化妆品", "34": "洗涤剂及蜡", "35": "蛋白及胶黏制品", "36": "炸药及烟花", "37": "照相电影用品", "38": "杂项化工品", "39": "塑料及制品", "40": "橡胶及制品", "41": "生皮及皮革", "42": "皮革制品及箱包", "43": "毛皮及制品", "44": "木及木制品", "45": "软木", "46": "编结制品", "47": "木浆及回收纸", "48": "纸及纸板", "49": "印刷品", "50": "蚕丝", "51": "羊毛及动物毛", "52": "棉花", "53": "其他植物纺织纤维", "54": "化学纤维长丝", "55": "化学纤维短纤", "56": "絮胎毡呢无纺布", "57": "地毯", "58": "特种机织物及刺绣", "59": "浸渍纺织物", "60": "针织或钩编织物", "61": "针织服装", "62": "非针织服装", "63": "其他纺织制品", "64": "鞋靴", "65": "帽类", "66": "雨伞及手杖", "67": "羽毛及人造花", "68": "石料石膏水泥制品", "69": "陶瓷", "70": "玻璃及制品", "71": "珠宝贵金属", "72": "钢铁", "73": "钢铁制品", "74": "铜及制品", "75": "镍及制品", "76": "铝及制品", "77": "保留章节", "78": "铅及制品", "79": "锌及制品", "80": "锡及制品", "81": "其他贱金属", "82": "贱金属工具", "83": "贱金属杂项制品", "84": "机器及机械器具", "85": "电机电气设备", "86": "铁道车辆及设备", "87": "车辆及零件", "88": "航空航天器", "89": "船舶", "90": "光学医疗及精密仪器", "91": "钟表", "92": "乐器", "93": "武器弹药", "94": "家具灯具及活动房屋", "95": "玩具游戏及运动用品", "96": "杂项制品", "97": "艺术品及收藏品", "TOTAL": "全部商品", "99": "特殊分类", "0901": "咖啡"};
 const ASEAN = [704,764,458,360,702,608,116,418,104,96,626];
 const CENTRAL_ASIA = [398,860,417,762,795];
@@ -84,7 +84,9 @@ async function loadSnapshot() {
     SNAP = data;
     localStorage.setItem('radar_snapshot_gen', data.meta.generated_at || '');
     localStorage.setItem('radar_last_check', new Date().toISOString());
-    setConn(true, prevGen && prevGen !== data.meta.generated_at ? '已更新到新快照' : '已是最新快照');
+    const fromCache = resp.headers.get('X-Radar-Snapshot-Cache') === '1';
+    const online = navigator.onLine && !fromCache;
+    setConn(online, online ? (prevGen && prevGen !== data.meta.generated_at ? '已更新到新快照' : '已读取当前发布的快照') : '显示上次快照');
     return;
   } catch (e) {
     try {
@@ -322,9 +324,16 @@ function downloadCsv(filename, lines) {
 /* ---------- 导航与初始化 ---------- */
 function showPage(name) {
   document.querySelectorAll('.page').forEach((p) => { p.hidden = p.id !== 'page-' + name; });
-  document.querySelectorAll('.bottom-nav a').forEach((a) => a.classList.toggle('active', a.dataset.page === name));
+  const selected = ['watch','cost','about'].includes(name) ? 'more' : name;
+  document.querySelectorAll('.bottom-nav a').forEach((a) => {
+    const active = a.dataset.page === selected;
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
   if (name === 'watch') renderWatch();
   window.scrollTo(0, 0);
+  window.dispatchEvent(new CustomEvent('radar-page', {detail:name}));
 }
 function fillYears(select, rows, preferred) {
   const years = yearsOf(rows);
@@ -333,37 +342,46 @@ function fillYears(select, rows, preferred) {
   if (pick) select.value = pick;
 }
 
+const PAGES = new Set(['rank','product','market','watch','cost','about','live','english','more']);
+function routePage() {
+  const page = location.hash.slice(1);
+  showPage(PAGES.has(page) ? page : 'rank');
+}
 async function init() {
+  window.addEventListener('hashchange', routePage);
+  routePage();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-  window.addEventListener('online', () => loadSnapshot().then(refreshAll));
+  window.addEventListener('online', () => loadSnapshot().then(setUpSnapshot));
   window.addEventListener('offline', () => setConn(false, '离线显示上次快照'));
   await loadSnapshot();
+  setUpSnapshot();
+}
+function setUpSnapshot() {
   if (!SNAP) return;
-  fillYears($('#rankYear'), SNAP.china_partners, '2024');
-  fillYears($('#mktYear'), SNAP.market_chapters, '2024');
+  fillYears($('#rankYear'), SNAP.china_partners, $('#rankYear').value || '2024');
+  fillYears($('#mktYear'), SNAP.market_chapters, $('#mktYear').value || '2024');
+  const selectedMarket = $('#mktCountry').value;
   $('#mktCountry').innerHTML =
     '<optgroup label="东南亚">' + ASEAN.map((c) => `<option value="${c}">${countryName(c)}</option>`).join('') + '</optgroup>' +
     '<optgroup label="中亚">' + CENTRAL_ASIA.map((c) => `<option value="${c}">${countryName(c)}</option>`).join('') + '</optgroup>';
-  $('#mktCountry').value = '764'; // 泰国数据完整；越南未向 Comtrade 申报年度数据，选它会显示缺报
-  currentProduct = '8207';
+  $('#mktCountry').value = selectedMarket || '764';
+  if (!currentProduct) currentProduct = '8207';
   $('#aboutBox').innerHTML = `
-    <p><strong>数据来源：</strong>${esc(SNAP.meta.source)}。浏览器无法直连该接口，所以每月由服务器预抓成快照随页面发布；打开页面会自动检查有没有新快照，不需要手动刷新。</p>
+    <p><strong>数据来源：</strong>${esc(SNAP.meta.source)}。每月 21 日沿原流程发布快照。打开页面会检查已发布的快照，「实时」可另查接口最近已发布的统计期。</p>
     <p><strong>快照更新时间：</strong>${esc((SNAP.meta.generated_at || '').replace('T', ' '))}｜<strong>最新统计期：</strong>${latestPeriod()}</p>
-    <p><strong>离线边界：</strong>首次联网打开后，页面、图标、成本试算、关注清单和上次快照离线可用；查新品类/新统计期需联网。离线时页面顶部会有提示，不要把离线数据当最新。</p>
+    <p><strong>离线边界：</strong>首次联网打开后，页面、图标、外贸英语、成本试算、关注清单和上次快照离线可用。查新品类或新统计期需联网。离线时页面顶部会有提示，不要把离线数据当最新。</p>
     <p><strong>滞后说明：</strong>各国向联合国申报有滞后，最新年份可能未报全；中国海关明细每月 20 日开放上月数据。每月打开一次即可。</p>
     <p>${esc(SNAP.meta.note || '')}</p>`;
   refreshAll();
-  const page = location.hash.replace('#', '') || 'rank';
-  showPage(['rank','product','market','watch','cost','about'].includes(page) ? page : 'rank');
+
 }
 function refreshAll() {
+  if (!SNAP) return;
   renderRank(); renderProductChips($('#prodSearch').value); renderProduct(); renderMarket(); renderWatch();
 }
 
-document.querySelectorAll('.bottom-nav a').forEach((a) =>
-  a.addEventListener('click', () => showPage(a.dataset.page)));
 ['rankMode','rankFlow','rankYear','rankSort'].forEach((id) =>
   document.getElementById(id).addEventListener('change', renderRank));
 $('#rankCsv').addEventListener('click', () => {
@@ -396,3 +414,4 @@ $('#mktWatch').addEventListener('click', () => {
 });
 initCost();
 init();
+

@@ -48,3 +48,33 @@ th:first-child,td:first-child{text-align:left}
 .bottom-nav a{text-align:center;padding:12px 2px;font-size:12px;color:#4a5a56;text-decoration:none}
 .bottom-nav a.active{color:#102f2c;font-weight:700;border-top:2px solid #1d7a6f}
 @media (min-width:700px){.controls{grid-template-columns:repeat(4,1fr)}.controls .wide{grid-column:span 2}}
+[hidden]{display:none!important}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls label,.controls input,.controls select{min-width:0}
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.bottom-nav a{display:flex;justify-content:center;align-items:center;min-height:51px;padding:8px 0;border-top:2px solid transparent;white-space:nowrap}
+.bottom-nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1d7a6f;outline-offset:-2px}
+.live-shortcuts button,.english-term button,.more-links a{min-height:44px}
+.live-card h2{overflow-wrap:anywhere;margin-top:0}
+.live-figures + .live-figures{border-top:1px solid #dde5e2;margin-top:12px}
+.live-figures h3{font-size:13px;margin:10px 0 5px;color:#4a5a56}
+.live-figures dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.live-figures dl div{min-width:0;padding:7px;background:#edf4f1;border-radius:8px}
+.live-figures dt{font-size:12px;color:#4a5a56}
+.live-figures dd{margin:2px 0 0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.live-links{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center}
+.empty .live-links{justify-content:center}
+.live-links a{color:#126457;min-height:36px;display:inline-flex;align-items:center}
+.empty p{margin:0 0 6px}
+.english-status{min-height:27px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.english-status p{margin:0 0 8px}
+.english-term{font-size:14px;line-height:1.6;overflow-wrap:anywhere;padding:0 12px 12px}
+.english-term:not([open]){padding-bottom:0}
+.english-term summary{font-size:15px;cursor:pointer;min-height:44px;padding:9px 0}
+.english-term summary .note{display:block;margin:2px 0 0}
+.english-term p{margin:8px 0}
+.english-example{background:#edf4f1;border-left:3px solid #1d7a6f;border-radius:5px;padding:8px;user-select:text;-webkit-user-select:text}
+.more-links a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border-bottom:1px solid #dde5e2}
+.more-links a:last-child{border-bottom:0}
+@media (min-width:700px){.controls{grid-template-columns:repeat(4,minmax(0,1fr))}.english-results{max-width:700px}}
+.copy-buffer{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px}
