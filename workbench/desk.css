@@ -1,0 +1,110 @@
+/* Sales views share the original document renderer and print styles. */
+:root{--ink:#142f43;--accent:#06786f;--muted:#617588;--rule:#e2eaf0;--primary:#06786f;--primary-hover:#055d56}
+.app-sidebar{overflow:auto}
+.sales-page .active-order-bar{display:none}
+.wb-btn,.wb-task,.wb-tile,.wb-item button{cursor:pointer}
+.wb-btn:focus-visible,.wb-task:focus-visible,.wb-tile:focus-visible{outline:3px solid #e3ae40}
+.wb-task[hidden]{display:none}
+.wb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.wb-fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wf{display:flex;flex-direction:column;gap:6px;color:#435569;min-width:0;font-weight:500}
+.wf input,.wf select,.wf textarea,.wb-qtop select,.wb-tools select,.wb-tools input[type=search]{font:inherit;border:1px solid #d5e0e6;border-radius:7px;padding:8px 10px;min-width:0;background:white;color:var(--ink);outline-color:#08a596}
+.wf textarea{resize:vertical;line-height:1.75;min-height:70px}
+.crm-extra,.wb-tip{background:#edf7f5;padding:12px;margin-bottom:14px;border-radius:9px;color:#09695f}
+.wb-mark,.wb-flex,.wb-qtop,.wb-tools,.wb-actions,.wb-heading,.wb-title,.wb-task,.wb-total,.wb-saved{display:flex;align-items:center;gap:10px}
+.wb-qtop,.wb-total{margin:18px 0 12px}
+.wb-qtop strong,.wb-saved b{margin-right:auto}
+.wb-large{max-width:1020px}
+.wb-item{display:grid;grid-template-columns:1.65fr 1.2fr 1.35fr .72fr .72fr .88fr 25px;align-items:end;gap:8px;padding-bottom:14px}
+.wb-item button{background:#fbefef;border:0;border-radius:6px;height:36px;color:#ad3c3c}
+.wb-total{padding:14px;background:#14334b;color:#dceaf6;border-radius:8px}
+.wb-total b{margin-left:auto;color:#fff;font-size:17px}
+.wb-btn{padding:8px 14px;color:var(--accent);font-weight:600;background:white;border:1px solid #d6e1e5;border-radius:7px;white-space:nowrap}
+.wb-btn:hover{background:#eef9f7}
+.wb-btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.wb-btn.primary:hover{background:#045f5a}
+@media screen{
+.app-topbar{background:#122a3d;min-height:61px;padding:0 24px}
+.brand-mark{border-radius:10px;width:35px;height:35px;font-size:16px;letter-spacing:-1px;background:#0b9285}
+.brand-text strong{font-size:17px}
+.brand-text span{margin-top:3px}
+.topbar-actions .btn,.modal-card,.btn{border-radius:6px}
+.backup-badge,.backup-badge.ok{border:0;background:none;color:#c2d6de;margin-right:5px}
+.backup-reminder{padding:6px 24px;background:#fdf7e9;border:0}
+.app-sidebar{background:#142f43;width:202px;padding:14px 11px}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:1px;color:#92adbf;padding:7px 12px}
+.nav-label.divider{margin-top:18px}
+.nav-item{height:41px;margin:2px 0;padding:0 13px;gap:12px;border:0;border-radius:7px;color:#d6e4ed;font-size:14px}
+.nav-item.active{border:0;background:#077e74}
+.nav-item:hover{background:#24506a}
+.nav-item.active:hover{background:#087167}
+.nav-code{background:transparent;font:13px Consolas;color:#9eb8cb}
+.desk-icon{display:flex}
+.sidebar-footer{padding:13px 8px;color:#b9cfdb}
+.sales-page .main-content{background:#f3f6f9;padding:24px 30px;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.wb-heading{justify-content:space-between;margin-bottom:22px}
+.wb-heading h1{margin:0 0 5px;font-size:24px;letter-spacing:.5px}
+.wb-heading p{font-size:13px;color:var(--muted);margin:0}
+.wb-tiles,.wb-columns,.wb-compose{display:grid;gap:17px;margin-bottom:19px}
+.wb-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wb-columns{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
+.wb-card{border:1px solid var(--rule);background:white;border-radius:13px;box-shadow:0 3px 9px #143b5305;overflow:hidden;min-width:0}
+.wb-card+.wb-card{margin-top:17px}
+.wb-tiles .wb-card,.wb-compose .wb-card{margin:0}
+.wb-tile{text-align:left;color:var(--muted);padding:16px 20px;position:relative;font-size:14px}
+.wb-tile b{display:block;color:var(--ink);font:700 30px/1.4 'Segoe UI',sans-serif;margin:2px 0}
+.wb-symbol{position:absolute;right:17px;top:17px;border-radius:10px;display:grid;place-items:center;background:#dff5f0;color:#098178;width:37px;height:37px}
+.wb-tile:nth-child(2) .wb-symbol{color:#397bcd;background:#eaf2ff}
+.wb-tile:nth-child(3) .wb-symbol{color:#7963b5;background:#f0edff}
+.wb-tile:nth-child(4) .wb-symbol{color:#b8731e;background:#fff3dc}
+.wb-tile:hover{border-color:#6ab6af}
+.wb-title{padding:0 20px;min-height:56px;font-weight:700;font-size:16px;border-bottom:1px solid var(--rule)}
+.wb-title svg{color:var(--accent)}
+.wb-title button{margin-left:auto;font-size:12px}
+.wb-title button:not(.primary),.wb-table button,.wb-saved button{border:0;padding:5px 7px}
+.wb-scroll{max-height:425px;overflow:auto}
+.wb-stars{max-height:198px;overflow:auto}
+.wb-task{background:white;border:none;width:100%;color:var(--ink);padding:12px 20px;min-height:64px;text-align:left;gap:16px}
+.wb-task+.wb-task,.wb-saved+.wb-saved{border-top:1px solid #edf1f4}
+.wb-task:hover,.wb-table tr:hover{background:#f7fbfb}
+.wb-mainline{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-date{min-width:48px;color:#466879;font-weight:bold}
+.wb-date.late{color:#b64d33}
+.wb-arrow{font-size:21px;color:#7991a4}
+.wb-card small{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.7}
+.wb-mainline small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#e4f3f3;color:#087974;font-size:16px}
+.wb-pill{background:#eaf2fc;color:#346598;font-size:12px;border-radius:5px;padding:4px 9px;white-space:nowrap;font-weight:500;display:inline-block}
+.wb-pill.green{background:#def4ec;color:#13775d}.wb-pill.gold{background:#fff1d9;color:#955600}.wb-pill.red{background:#fbe8e5;color:#a33f31}
+.wb-dist{display:flex;align-items:center;justify-content:space-evenly;gap:22px;padding:18px}
+.wb-ring{width:127px;height:127px;flex:none;border-radius:100%;display:grid;place-items:center}
+.wb-ring span{width:94px;height:94px;display:grid;align-content:center;text-align:center;border-radius:50%;background:white;font-size:12px;color:var(--muted)}
+.wb-ring strong{font:700 24px 'Segoe UI';color:var(--ink)}
+.wb-legend{width:49%;max-height:138px;overflow:auto;font-size:13px;color:#51697e}
+.wb-legend div{display:flex;gap:9px;align-items:center;line-height:2}
+.wb-legend i{width:9px;height:9px;border-radius:3px}
+.wb-legend b{margin-left:auto;color:var(--ink)}
+.wb-empty{text-align:center;padding:38px 22px;color:var(--muted);font-size:13px;line-height:2}
+.wb-tools{padding:18px 20px;font-size:13px}
+.wb-tools input[type=search]{width:310px}
+.wb-tools label{display:flex;gap:5px;align-items:center}
+#wb-count{margin-left:auto;color:var(--muted)}
+.wb-wrap{overflow:auto}
+.wb-table{width:100%;border-collapse:collapse;font-size:13px}
+.wb-table th,.wb-table td{text-align:left;padding:15px 14px;border-top:1px solid #eaf0f4;max-width:240px;overflow-wrap:anywhere}
+.wb-table th{color:#586d80;background:#f6f9fb;font-weight:500;white-space:nowrap;padding:11px 14px}
+.wb-table td:last-child,.wb-table th:last-child{text-align:right;white-space:nowrap}
+.wb-table b{font-size:14px;font-weight:600}
+.wb-table small{margin-top:4px}
+.wb-btn.quiet{font-weight:400;color:#768494}
+.wb-btn.star{font-size:20px;color:#de9315;padding:0}
+.wb-compose{grid-template-columns:minmax(300px, .79fr) minmax(0,1.3fr)}
+#wb-mail,.wb-draft{display:grid;gap:14px;padding:18px 22px}
+#wb-mail textarea{height:85px}
+.wb-draft textarea{height:262px;line-height:1.8}
+#wb-to{font-size:13px;color:var(--muted)}
+.wb-saved{display:flex;padding:15px 22px;flex-wrap:wrap}
+.wb-saved small{margin-right:auto}
+@media(max-width:1150px){.sales-page .main-content{padding:18px}.app-sidebar{width:178px}.wb-task{gap:9px;padding:12px}.wb-table td{padding:11px 7px}.wb-mainline{font-size:13px}.wb-tiles,.wb-columns{gap:10px}.wb-symbol{right:9px}.wb-tile{padding:13px}.wb-columns{grid-template-columns:1.24fr 1fr}.wb-tools{flex-wrap:wrap}}
+@media(max-width:920px){.wb-compose,.wb-columns{grid-template-columns:1fr}.wb-tiles{grid-template-columns:1fr 1fr}.wb-heading{flex-wrap:wrap}.wb-fields.four{grid-template-columns:1fr 1fr}.wb-item{grid-template-columns:repeat(3,1fr)}.backup-badge{display:none}}
+}

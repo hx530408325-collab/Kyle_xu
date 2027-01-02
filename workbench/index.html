@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>外贸工作台 · 本地离线版</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="app-topbar no-print">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark">FT</span>
+          <div class="brand-text">
+            <strong>外贸工作台</strong>
+            <span>客户开发与单证管理</span>
+          </div>
+        </div>
+        <div id="active-order-bar" class="active-order-bar"></div>
+      </div>
+      <div class="topbar-actions">
+        <span id="backup-status-badge" class="backup-badge" title="数据仅保存在当前浏览器本地存储，请定期导出备份"></span>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-export-backup">导出 JSON 备份</button>
+        <button type="button" class="btn btn-sm btn-default" id="btn-import-backup">导入备份恢复</button>
+        <input type="file" id="input-import-file" accept=".json,application/json" style="display:none;">
+      </div>
+    </header>
+
+    <!-- 本地存储备份提醒条 -->
+    <div id="backup-reminder-bar" class="backup-reminder no-print">
+      <div class="reminder-text">数据只保存在当前浏览器，换电脑或清理数据前请导出备份。官方单据仅作资料草稿。</div>
+      <button type="button" class="reminder-close" id="btn-dismiss-reminder" title="本次会话隐藏此提醒">×</button>
+    </div>
+
+    <!-- 主体布局 -->
+    <div class="app-body">
+      <!-- 左侧导航栏 -->
+      <aside class="app-sidebar no-print">
+        <nav class="nav-group">
+          <div class="nav-label">销售工作台</div>
+          <button class="nav-item" data-view="home"><span class="desk-icon"></span>工作台首页</button>
+<button class="nav-item" data-view="master-customers"><span class="desk-icon"></span>客户管理<span class="nav-count" id="nav-customer-count"></span></button>
+<button class="nav-item" data-view="inquiries"><span class="desk-icon"></span>询盘管理</button>
+<button class="nav-item" data-view="quotes"><span class="desk-icon"></span>报价管理</button>
+<button class="nav-item" data-view="letters"><span class="desk-icon"></span>开发信助手</button><div class="nav-label divider">订单与单证</div>
+          <button type="button" class="nav-item active" data-view="orders">
+            <span class="nav-code">01</span>
+            <span>订单列表</span>
+            <span class="nav-count" id="nav-order-count">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="editor">
+            <span class="nav-code">02</span>
+            <span>订单录入与编辑</span>
+          </button>
+          <button type="button" class="nav-item" data-view="check">
+            <span class="nav-code">03</span>
+            <span>一致性检查</span>
+            <span class="nav-count" id="nav-check-badge">-</span>
+          </button>
+          <button type="button" class="nav-item" data-view="docs">
+            <span class="nav-code">04</span>
+            <span>单据中心 (24张)</span>
+          </button>
+        </nav>
+
+        <nav class="nav-group">
+          <div class="nav-label">基础资料库</div>
+          <button type="button" class="nav-item" data-view="master-companies">
+            <span class="nav-code">A</span>
+            <span>公司资料</span>
+            <span class="nav-count" id="nav-company-count">0</span>
+          </button>
+          
+          <button type="button" class="nav-item" data-view="master-products">
+            <span class="nav-code">C</span>
+            <span>产品资料</span>
+            <span class="nav-count" id="nav-product-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-meta">
+            <div>离线运行状态：<strong class="text-ok">纯本地 · 零外链</strong></div>
+            <div>外贸单据系统 · 工作台一期</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧主内容区 -->
+      <main id="main-view" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- 弹窗与提示 -->
+  <div id="modal-root" class="no-print"></div>
+  <div id="toast-root" class="toast-container no-print"></div>
+
+  <script src="data.js"></script>
+  <script src="docs.js"></script>
+  <script src="desk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
