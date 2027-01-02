@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>外贸工作台 · 本地离线版</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="外贸工作台">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADXklEQVR4nO3drY4dBRiAYRYaBGnSIDYNJaQCtwbJFZDU1WIquAUEScMFNEHW1BXRq6hGIRHgG+gilgQDGCBB1BzB2575PTOb55Gb085kv3e/mZ3d9pzdun3xFvyft099AmyXOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA7SjZWPd/noxcpHvGbuPLy72rHOVviRvSAWsnQoy8YhixUsl8hScchiZUskMn8csjiheROZ+bsVZZzWvJ//OeNQxhbMOIV5Liuy2KDpl5gZNocytmn6XKbGoYwtmzgdj89Jk+KwNrZvyozGx6GMvRg9qZFxKGNfxs3LPQdpTBzWxh6NmJrNQRoch7WxX0NnZ3OQhsVhbezdoAnaHCRxkMRBGhCHG47r4fg52hwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQVr7bbyO9/PvNz795sNFD/Hk89/uf/Ln4Ue+eHb+/Kf3Fj3o6z19cHXv4q8TnsAhm4MkDpI4SOIgiYMkDpI4SOIgbfch2DHOb/77w9e/zPgXfvvg6vgX//jru589/uD1r/n4/O/vvrycdlInY3OQxEESB0kcJHGQxEESB0kcpH0/BLv64507D++O+7Pff/Xyo/f/mfd8rhmbgyQOkjhI4iCJgyQOkjhI4iDt+yHY7L8JxiGbgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIZ7duXxz50stHLxY9FVZz5L8+tzlI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgzQgjiP/Uwc27vg52hwkcZDEQRoWh9uOvRs0QZuDNDgOy2O/hs7O5iCNicPy2KMRU7M5SCPjsDz2Zdy8xm8OfezF6ElNuqzoY/umzMg9B2lqHJbHlk2czgybQx/bNH0uA95v5Y28IctGzPXlOuc9hxWyBTNOYeYbUn2c1ryf/zkvK4dcYla2xJflUnG8IpEVLLetl43jFYksZOmL+BpxHBLKRGve1a0dBzvi8TlJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRB+g+/hovbUmrs4gAAAABJRU5ErkJggg==">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="desk.css">
 </head>
@@ -102,5 +108,6 @@
   <script src="docs.js"></script>
   <script src="desk.js"></script>
   <script src="app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
